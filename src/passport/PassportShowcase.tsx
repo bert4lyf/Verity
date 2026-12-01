@@ -85,6 +85,12 @@ export function PassportShowcase({
             {t('common:passport.exploreProcess')}{' '}
             <ArrowUpRight aria-hidden="true" size={18} />
           </a>
+          <a
+            className="inline-flex min-h-touch items-center font-semibold text-white underline underline-offset-4"
+            href="#protected-payment"
+          >
+            {t('common:escrow.demoLink')}
+          </a>
         </div>
         <figure className="relative">
           <ProcessPhoto

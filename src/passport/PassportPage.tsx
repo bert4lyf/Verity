@@ -15,6 +15,7 @@ import {
   loadPassport,
   type PublicBatch,
 } from '../market/catalog';
+import { ProtectedPaymentDemo } from '../market/payments/ProtectedPaymentDemo';
 import { PassportShowcase } from './PassportShowcase';
 import { useCatalog } from '../market/useCatalog';
 
@@ -89,10 +90,13 @@ export function PassportPage() {
 
   if (demoMode && batch?.stage_records[0]?.illustration) {
     return (
-      <PassportShowcase
-        batch={batch}
-        enquiry={<SampleForm batch={batch} key={batch.code} />}
-      />
+      <div className="space-y-8">
+        <PassportShowcase
+          batch={batch}
+          enquiry={<SampleForm batch={batch} key={batch.code} />}
+        />
+        <ProtectedPaymentDemo batch={batch} key={batch.code} />
+      </div>
     );
   }
 
@@ -233,6 +237,7 @@ export function PassportPage() {
           </aside>
         </div>
       )}
+      {batch && <ProtectedPaymentDemo batch={batch} key={batch.code} />}
     </div>
   );
 }
