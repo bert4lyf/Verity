@@ -82,9 +82,9 @@ describe('app shell', () => {
 
   it.each([
     ['/app', 'This information stays on this device.'],
-    ['/market', 'Buyer space'],
+    ['/market', 'Shea marketplace'],
     ['/b/TEST-123', 'Batch passport'],
-  ])('renders the %s placeholder route', (path, title) => {
+  ])('renders the %s route', (path, title) => {
     expect(renderAt(path)).toContain(title);
   });
 
