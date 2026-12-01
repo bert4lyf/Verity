@@ -25,7 +25,7 @@ describe('app shell', () => {
   });
 
   it.each([
-    ['/app', 'Processor space'],
+    ['/app', 'This information stays on this device.'],
     ['/market', 'Buyer space'],
     ['/b/TEST-123', 'Batch passport'],
   ])('renders the %s placeholder route', (path, title) => {
