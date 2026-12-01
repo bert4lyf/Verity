@@ -169,9 +169,47 @@ export function PassportPage() {
                         <ul className="text-muted">
                           {records.map((record, index) => (
                             <li key={index}>
-                              {t('common:passport.processorRecord', {
-                                date: date.format(new Date(record.captured_at)),
-                              })}
+                              {t(
+                                demoMode
+                                  ? 'common:passport.sampleRecord'
+                                  : 'common:passport.processorRecord',
+                                {
+                                  date: date.format(
+                                    new Date(record.captured_at),
+                                  ),
+                                },
+                              )}
+                              {demoMode && record.illustration && (
+                                <figure className="mt-3 max-w-lg overflow-hidden rounded-lg border border-border">
+                                  <img
+                                    alt={t(
+                                      `common:passport.sampleImages.${record.illustration.file}`,
+                                    )}
+                                    className="aspect-[4/3] w-full object-cover"
+                                    height={360}
+                                    loading="lazy"
+                                    src={`${import.meta.env.BASE_URL}demo/shea/${record.illustration.file}.webp`}
+                                    width={480}
+                                  />
+                                  <figcaption className="space-y-1 border-t border-border bg-page p-3 text-sm">
+                                    <p>
+                                      {t(
+                                        `common:passport.sampleNotes.${record.illustration.key}`,
+                                        {
+                                          containers:
+                                            record.illustration.containers,
+                                          weight: number.format(
+                                            batch.weight_kg,
+                                          ),
+                                        },
+                                      )}
+                                    </p>
+                                    <p className="text-xs font-semibold">
+                                      {t('common:passport.sampleImageLabel')}
+                                    </p>
+                                  </figcaption>
+                                </figure>
+                              )}
                             </li>
                           ))}
                         </ul>
