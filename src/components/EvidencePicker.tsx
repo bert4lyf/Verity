@@ -1,18 +1,22 @@
+import { AlertTriangle } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from './Button';
+import { FileCapture, Notice } from './DesignSystem';
 import { prepareEvidence, type PreparedEvidence } from '../lib/evidence';
 
 interface EvidencePickerProps {
   evidence: PreparedEvidence[];
   onEvidenceChange: (evidence: PreparedEvidence[]) => void;
   allowVideo?: boolean;
+  fieldError?: string | undefined;
 }
 
 export function EvidencePicker({
   evidence,
   onEvidenceChange,
   allowVideo = false,
+  fieldError,
 }: EvidencePickerProps) {
   const { t } = useTranslation();
   const [pending, setPending] = useState<PreparedEvidence | null>(null);
@@ -98,19 +102,19 @@ export function EvidencePicker({
     <div className="space-y-4">
       {evidence.map((item, index) => (
         <div
-          className="space-y-3 rounded-xl border border-earth-200 bg-earth-50 p-3"
+          className="space-y-3 border border-border p-3"
           key={item.previewUrl}
         >
           {item.mediaType === 'photo' ? (
             <img
               alt={t('errors:capture.photoPreview')}
-              className="max-h-64 w-full rounded-lg object-contain"
+              className="max-h-64 w-full object-contain"
               src={item.previewUrl}
             />
           ) : (
             <video
               aria-label={t('errors:capture.videoPreview')}
-              className="max-h-64 w-full rounded-lg"
+              className="max-h-64 w-full"
               controls
               src={item.previewUrl}
             />
@@ -126,17 +130,17 @@ export function EvidencePicker({
       ))}
 
       {pending && (
-        <div className="space-y-3 rounded-xl border border-earth-200 bg-earth-50 p-3">
+        <div className="space-y-3 border border-border p-3">
           {pending.mediaType === 'photo' ? (
             <img
               alt={t('errors:capture.photoPreview')}
-              className="max-h-64 w-full rounded-lg object-contain"
+              className="max-h-64 w-full object-contain"
               src={pending.previewUrl}
             />
           ) : (
             <video
               aria-label={t('errors:capture.videoPreview')}
-              className="max-h-64 w-full rounded-lg"
+              className="max-h-64 w-full"
               controls
               src={pending.previewUrl}
             />
@@ -164,50 +168,38 @@ export function EvidencePicker({
 
       {!pending && (
         <div className="grid gap-3 sm:grid-cols-2">
-          <label className="flex min-h-touch cursor-pointer items-center justify-center rounded-xl border-2 border-earth-700 bg-white px-5 py-3 text-center text-lg font-semibold text-earth-900">
-            <span>{t('errors:capture.takePhoto')}</span>
-            <input
-              accept="image/*"
-              capture="environment"
-              className="sr-only"
-              onChange={(event) => {
-                const file = event.currentTarget.files?.[0];
-                event.currentTarget.value = '';
-                void onFile(file, 'photo');
-              }}
-              ref={photoInput}
-              type="file"
-            />
-          </label>
+          <FileCapture
+            accept="image/*"
+            inputRef={photoInput}
+            label={t('errors:capture.takePhoto')}
+            onChange={(file) => void onFile(file, 'photo')}
+          />
           {allowVideo && (
-            <label className="flex min-h-touch cursor-pointer items-center justify-center rounded-xl border-2 border-earth-700 bg-white px-5 py-3 text-center text-lg font-semibold text-earth-900">
-              <span>{t('errors:capture.addVideo')}</span>
-              <input
-                accept="video/*"
-                capture="environment"
-                className="sr-only"
-                onChange={(event) => {
-                  const file = event.currentTarget.files?.[0];
-                  event.currentTarget.value = '';
-                  void onFile(file, 'video');
-                }}
-                ref={videoInput}
-                type="file"
-              />
-            </label>
+            <FileCapture
+              accept="video/*"
+              inputRef={videoInput}
+              label={t('errors:capture.addVideo')}
+              onChange={(file) => void onFile(file, 'video')}
+            />
           )}
         </div>
       )}
 
+      {fieldError && (
+        <p className="flex items-start gap-2 font-semibold text-error">
+          <AlertTriangle aria-hidden="true" size={24} strokeWidth={1.75} />
+          {fieldError}
+        </p>
+      )}
       {processing && (
-        <p aria-live="polite" className="text-earth-700">
+        <p aria-live="polite" className="text-muted">
           {t('errors:capture.processing')}
         </p>
       )}
       {error && (
-        <p aria-live="polite" className="rounded-lg bg-red-50 p-3 text-red-900">
+        <Notice kind="error" role="alert">
           {error}
-        </p>
+        </Notice>
       )}
     </div>
   );

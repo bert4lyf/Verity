@@ -15,6 +15,13 @@
     "welcome": "Welcome",
     "title": "Every batch has a story.",
     "description": "Keep your batch journey close, even when the internet is far away.",
+    "purpose": "A local record of how each batch of shea butter was prepared.",
+    "forProcessors": "For shea processors",
+    "processorDescription": "Record each stage of a batch on this phone, with or without internet.",
+    "openProcessor": "Open processor workspace",
+    "forBuyers": "For buyers",
+    "buyerDescription": "Review batch records and the evidence shared by processors.",
+    "openBuyer": "View batch records",
     "processor": "I am a processor",
     "processorHint": "Record and care for a batch",
     "buyer": "I am a buyer",
@@ -26,10 +33,17 @@
     "offlineHelp": "Your work stays on this device when the internet is away.",
     "newBatch": "New batch",
     "myBatches": "My batches",
+    "startNewBatch": "Start a new batch",
+    "viewBatches": "View my batches",
+    "hideBatches": "Hide my batches",
+    "syncStatus": "Sync status",
+    "notStarted": "Not started",
+    "batchRowDescription": "{{status}}. Stage reached: {{stage}}.",
     "noBatches": "No batches yet. Start your first batch.",
     "noCode": "No code yet",
     "inProgress": "In progress",
     "packed": "Packed",
+    "stageReached": "Stage reached",
     "batchError": "Could not save this batch. Check available device storage and try again."
   },
   "regions": {
@@ -42,17 +56,45 @@
   },
   "market": {
     "title": "Buyer space",
-    "description": "Batch discovery will be available here in a later phase."
+    "description": "Batch discovery will be available here in a later phase.",
+    "filters": "Filters",
+    "region": "Region",
+    "allRegions": "All regions",
+    "grade": "Grade",
+    "allGrades": "All grades",
+    "trustLevel": "Trust level",
+    "anyTrust": "Any trust level",
+    "results": "Batch records",
+    "code": "Batch Code",
+    "weight": "Weight",
+    "noResults": "Batch records will appear here when the service is available."
   },
   "passport": {
     "title": "Batch passport",
     "description": "A batch journey will appear here when a passport is ready.",
     "code": "Batch Code: {{code}}",
-    "unknownCode": "not provided"
+    "unknownCode": "not provided",
+    "trustExplanation": "This level shows how much evidence was recorded. It is not a certification.",
+    "trustUnavailable": "Trust level is not available for this record.",
+    "summary": "Batch summary",
+    "region": "Region",
+    "grade": "Grade",
+    "weight": "Net weight",
+    "journey": "Evidence timeline",
+    "documents": "Documents",
+    "documentType": "Document type",
+    "issuedBy": "Issued by",
+    "date": "Date",
+    "noDocuments": "No documents have been added.",
+    "enquiry": "Ask about this batch",
+    "enquiryDescription": "Enquiry options will be available in a later phase.",
+    "notAvailable": "Not available",
+    "noEvidence": "No evidence has been added."
   },
   "status": {
     "online": "Online",
     "offline": "Offline",
+    "offlineSaved": "Offline, saved on this phone",
     "pending": "Waiting to sync",
     "syncing": "Syncing",
     "synced": "Synced",
@@ -65,6 +107,9 @@
   },
   "navigation": {
     "home": "Home"
+  },
+  "form": {
+    "errorSummary": "There is a problem"
   },
   "devI18n": {
     "title": "Translation coverage",

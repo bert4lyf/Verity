@@ -57,7 +57,9 @@ function localeBuildAssets(): Plugin {
     name: 'shea-locale-build-assets',
     apply: 'build',
     async buildStart() {
-      for (const language of await readdir(localeRoot, { withFileTypes: true })) {
+      for (const language of await readdir(localeRoot, {
+        withFileTypes: true,
+      })) {
         if (!language.isDirectory() || !/^[a-z]{2,3}$/.test(language.name)) {
           continue;
         }
@@ -93,8 +95,8 @@ export default defineConfig({
       manifest: {
         name: 'Shea Batch Passport',
         short_name: 'Shea Passport',
-        theme_color: '#805b3b',
-        background_color: '#faf7f0',
+        theme_color: '#17543a',
+        background_color: '#f2f4f3',
         display: 'standalone',
         start_url: '/',
         icons: [

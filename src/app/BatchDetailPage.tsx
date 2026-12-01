@@ -2,9 +2,15 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Button } from '../components/Button';
-import { Card } from '../components/Card';
-import { StatusPill } from '../components/StatusPill';
-import { TrustBadge } from '../components/TrustBadge';
+import {
+  Notice,
+  PageHeader,
+  SummaryList,
+  Timeline,
+  TimelineItem,
+} from '../components/DesignSystem';
+import { StatusLabel } from '../components/StatusLabel';
+import { TrustLabel } from '../components/TrustLabel';
 import { db } from '../lib/db';
 import { getBatchStageRecords } from '../lib/batches';
 import { verifyEvidence } from '../lib/evidence';
@@ -67,7 +73,7 @@ const fieldDefinitions: Array<{
 ];
 
 export function BatchDetailPage() {
-  const { t } = useTranslation();
+  const { i18n, t } = useTranslation();
   const navigate = useNavigate();
   const { id } = useParams();
   const [batch, setBatch] = useState<Batch | null>(null);
@@ -151,26 +157,27 @@ export function BatchDetailPage() {
   ];
 
   return (
-    <div className="space-y-5">
-      <Card className="space-y-4">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <h1 className="text-3xl font-extrabold">
-              {t('batch:title')}
-            </h1>
-            <p className="mt-2 break-all text-4xl font-extrabold tracking-wider">
-              {batch.code}
-            </p>
-          </div>
-          <TrustBadge level={batch.trustLevel} />
-        </div>
-        <StatusPill status={batch.syncStatus} />
-      </Card>
+    <div className="space-y-6">
+      <PageHeader
+        title={
+          <span className="break-all font-mono text-[32px] font-bold leading-tight tracking-[0.08em] sm:text-[40px] sm:tracking-[0.12em] [font-variant-numeric:tabular-nums]">
+            {batch.code}
+          </span>
+        }
+        description={t('batch:title')}
+      />
+      <section className="space-y-2 border-b border-border pb-5">
+        <TrustLabel level={batch.trustLevel} />
+        <p className="max-w-reading text-base text-muted">
+          {t('common:passport.trustExplanation')}
+        </p>
+        <StatusLabel status={batch.syncStatus} />
+      </section>
 
-      <Card className="space-y-4">
-        <h2 className="text-2xl font-bold">{t('batch:facts')}</h2>
-        <dl className="grid gap-3 sm:grid-cols-2">
-          {fieldDefinitions.map(({ label, stage, key }) => {
+      <section className="space-y-2">
+        <h2 className="text-heading-md">{t('batch:facts')}</h2>
+        <SummaryList
+          items={fieldDefinitions.flatMap(({ label, stage, key }) => {
             const record = stage === 'batch' ? undefined : recordFor(stage);
             const detailValue =
               stage === 'batch'
@@ -182,108 +189,109 @@ export function BatchDetailPage() {
                     )
                   : String(batch[key as keyof Batch])
                 : formatField(record, key, t);
-            if (!detailValue) {
-              return null;
-            }
+            return detailValue ? [{ label: t(label), value: detailValue }] : [];
+          })}
+        />
+      </section>
+
+      <section className="space-y-2">
+        <h2 className="text-heading-md">{t('batch:timeline')}</h2>
+        <Timeline>
+          {stages.map((stage) => {
+            const record = recordFor(stage);
+            const stageMedia = media.filter(
+              (item) => item.stageRecordId === record?.id,
+            );
+            const skipped = records.some(
+              (item) => item.stage === stage && item.skipped,
+            );
             return (
-              <div className="rounded-lg bg-earth-50 p-3" key={key}>
-                <dt className="font-semibold text-earth-700">{t(label)}</dt>
-                <dd className="mt-1 break-words text-lg">{detailValue}</dd>
-              </div>
+              <TimelineItem className="space-y-2" key={stage}>
+                <h3 className="text-heading-sm">{t(`wizard:${stage}`)}</h3>
+                {record && (
+                  <p className="text-base text-muted">
+                    {new Intl.DateTimeFormat(i18n.resolvedLanguage, {
+                      dateStyle: 'medium',
+                      timeStyle: 'short',
+                    }).format(new Date(record.capturedAt))}
+                  </p>
+                )}
+                {skipped ? (
+                  <Notice kind="warning">
+                    <p>{t('batch:skipped')}</p>
+                    {record?.skipReason && (
+                      <p>
+                        {t('batch:skipReasonText', {
+                          label: t('batch:skipReason'),
+                          reason: t(
+                            `wizard:skip${record.skipReason.replace(/(^|_)([a-z])/g, (_, _separator: string, letter: string) => letter.toUpperCase())}`,
+                          ),
+                        })}
+                      </p>
+                    )}
+                  </Notice>
+                ) : stageMedia.length ? (
+                  <div className="flex flex-wrap gap-3">
+                    {stageMedia.map((item) =>
+                      item.mediaType === 'photo' ? (
+                        <img
+                          alt={t(`wizard:${stage}`)}
+                          className="h-20 w-20 border border-border object-cover"
+                          key={item.id}
+                          src={previewUrls[item.id]}
+                        />
+                      ) : (
+                        <video
+                          aria-label={t(`wizard:${stage}`)}
+                          className="max-h-48 max-w-full"
+                          controls
+                          key={item.id}
+                          src={previewUrls[item.id]}
+                        />
+                      ),
+                    )}
+                  </div>
+                ) : (
+                  <p className="text-muted">{t('batch:noEvidence')}</p>
+                )}
+                <p className="text-base text-muted">
+                  {t(
+                    record?.lat !== null &&
+                      record?.lat !== undefined &&
+                      record?.lng !== null &&
+                      record?.lng !== undefined
+                      ? 'batch:locationRecorded'
+                      : 'batch:locationNotRecorded',
+                  )}
+                </p>
+              </TimelineItem>
             );
           })}
-        </dl>
-      </Card>
-
-      <section className="space-y-3">
-        <h2 className="text-2xl font-bold">{t('batch:timeline')}</h2>
-        {stages.map((stage, index) => {
-          const record = recordFor(stage);
-          const stageMedia = media.filter(
-            (item) => item.stageRecordId === record?.id,
-          );
-          const stageRecords = records.filter((item) => item.stage === stage);
-          const skipped = stageRecords.some((item) => item.skipped);
-          return (
-            <Card className="space-y-3" key={stage}>
-              <div className="flex items-center gap-3">
-                <span
-                  aria-hidden="true"
-                  className="flex h-12 w-12 items-center justify-center rounded-full bg-earth-100 text-2xl font-bold"
-                >
-                  {index + 1}
-                </span>
-                <div>
-                  <h3 className="text-xl font-bold">{t(`wizard:${stage}`)}</h3>
-                  {record && (
-                    <p className="text-sm text-earth-700">
-                      {new Intl.DateTimeFormat(undefined, {
-                        dateStyle: 'medium',
-                        timeStyle: 'short',
-                      }).format(new Date(record.capturedAt))}
-                    </p>
-                  )}
-                </div>
-              </div>
-              {skipped ? (
-                <div className="rounded-lg bg-amber-50 p-3 text-amber-950">
-                  <p>{t('batch:skipped')}</p>
-                  {record?.skipReason && (
-                    <p className="mt-1">
-                      {t('batch:skipReason')}:{' '}
-                      {t(
-                        `wizard:skip${record.skipReason.replace(/(^|_)([a-z])/g, (_, _separator: string, letter: string) => letter.toUpperCase())}`,
-                      )}
-                    </p>
-                  )}
-                </div>
-              ) : stageMedia.length ? (
-                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-                  {stageMedia.map((item) =>
-                    item.mediaType === 'photo' ? (
-                      <img
-                        alt={t(`wizard:${stage}`)}
-                        className="aspect-square w-full rounded-lg object-cover"
-                        key={item.id}
-                        src={previewUrls[item.id]}
-                      />
-                    ) : (
-                      <video
-                        aria-label={t(`wizard:${stage}`)}
-                        className="max-h-64 w-full rounded-lg"
-                        controls
-                        key={item.id}
-                        src={previewUrls[item.id]}
-                      />
-                    ),
-                  )}
-                </div>
-              ) : (
-                <p className="text-earth-700">{t('batch:noEvidence')}</p>
-              )}
-            </Card>
-          );
-        })}
+        </Timeline>
       </section>
 
       {import.meta.env.DEV && (
-        <Card className="space-y-3">
+        <section className="space-y-3 border-t border-border pt-4">
           <Button className="w-full" onClick={() => void checkIntegrity()}>
             {t('batch:integrityCheck')}
           </Button>
           {integrity && (
             <p
               aria-live="polite"
-              className={
+              className={`border p-3 ${
                 integrity === 'passed'
-                  ? 'rounded-lg bg-green-50 p-3 text-green-950'
-                  : 'rounded-lg bg-red-50 p-3 text-red-950'
-              }
+                  ? 'border-success bg-success-bg text-success'
+                  : 'border-error bg-error-bg text-error'
+              }`}
             >
-              {t(integrity === 'passed' ? 'batch:integrityPassed' : 'batch:integrityFailed')}
+              {t(
+                integrity === 'passed'
+                  ? 'batch:integrityPassed'
+                  : 'batch:integrityFailed',
+              )}
             </p>
           )}
-        </Card>
+        </section>
       )}
 
       <Button

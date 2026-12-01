@@ -18,6 +18,9 @@
   "containerType": "Container type",
   "grade": "Grade",
   "memberCount": "Cooperative members",
+  "locationRecorded": "Approximate location was recorded.",
+  "locationNotRecorded": "Location was not recorded.",
   "skipped": "Stage skipped",
-  "skipReason": "Reason"
+  "skipReason": "Reason",
+  "skipReasonText": "{{label}}: {{reason}}"
 }

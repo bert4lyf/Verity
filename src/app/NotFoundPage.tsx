@@ -1,12 +1,8 @@
 import { useTranslation } from 'react-i18next';
-import { Card } from '../components/Card';
+import { PageHeader } from '../components/DesignSystem';
 
 export function NotFoundPage() {
   const { t } = useTranslation();
 
-  return (
-    <Card>
-      <p className="text-body-lg">{t('errors:notFound')}</p>
-    </Card>
-  );
+  return <PageHeader title={t('errors:notFound')} />;
 }

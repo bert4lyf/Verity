@@ -1,39 +1,45 @@
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import { BigIconButton } from '../components/BigIconButton';
-import { Card } from '../components/Card';
+import { Button } from '../components/Button';
+import { PageHeader } from '../components/DesignSystem';
 
 export function HomePage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
 
   return (
-    <div className="space-y-8">
-      <Card className="space-y-4 border-0 bg-earth-100 text-center shadow-none sm:p-10">
-        <p className="text-lg font-semibold uppercase tracking-wide text-earth-700">
-          {t('common:home.welcome')}
+    <div className="max-w-reading">
+      <PageHeader
+        title={t('common:app.name')}
+        description={t('common:home.purpose')}
+      />
+      <section className="border-b border-border py-5">
+        <h2 className="text-heading-md text-ink">
+          {t('common:home.forProcessors')}
+        </h2>
+        <p className="mt-2 text-muted">
+          {t('common:home.processorDescription')}
         </p>
-        <h1 className="text-heading-lg font-extrabold text-earth-900 sm:text-heading-xl">
-          {t('common:home.title')}
-        </h1>
-        <p className="mx-auto max-w-2xl text-body-lg">
-          {t('common:home.description')}
-        </p>
-      </Card>
-      <div className="grid gap-4 sm:grid-cols-2">
-        <BigIconButton
-          hint={t('common:home.processorHint')}
-          icon="🌰"
-          label={t('common:home.processor')}
+        <Button
+          className="mt-4 w-full sm:w-auto"
           onClick={() => navigate('/app')}
-        />
-        <BigIconButton
-          hint={t('common:home.buyerHint')}
-          icon="🧈"
-          label={t('common:home.buyer')}
+        >
+          {t('common:home.openProcessor')}
+        </Button>
+      </section>
+      <section className="py-5">
+        <h2 className="text-heading-md text-ink">
+          {t('common:home.forBuyers')}
+        </h2>
+        <p className="mt-2 text-muted">{t('common:home.buyerDescription')}</p>
+        <Button
+          className="mt-4 w-full sm:w-auto"
           onClick={() => navigate('/market')}
-        />
-      </div>
+          variant="secondary"
+        >
+          {t('common:home.openBuyer')}
+        </Button>
+      </section>
     </div>
   );
 }

@@ -1,6 +1,6 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 
-type ButtonVariant = 'primary' | 'secondary' | 'quiet';
+type ButtonVariant = 'primary' | 'secondary' | 'quiet' | 'danger';
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   children: ReactNode;
@@ -8,10 +8,10 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variantClasses: Record<ButtonVariant, string> = {
-  primary: 'bg-earth-700 text-white hover:bg-earth-900',
-  secondary:
-    'border-2 border-earth-700 bg-white text-earth-900 hover:bg-earth-100',
-  quiet: 'text-earth-900 hover:bg-earth-100',
+  primary: 'border border-primary bg-primary text-white hover:bg-primary-hover',
+  secondary: 'border border-strong-border bg-surface text-ink hover:bg-page',
+  quiet: 'border border-transparent bg-transparent text-ink hover:bg-page',
+  danger: 'border border-error bg-error-bg text-error hover:bg-white',
 };
 
 export function Button({
@@ -23,7 +23,7 @@ export function Button({
 }: ButtonProps) {
   return (
     <button
-      className={`inline-flex min-h-touch items-center justify-center rounded-xl px-5 py-3 text-body-lg font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${variantClasses[variant]} ${className}`}
+      className={`inline-flex min-h-touch items-center justify-center rounded px-4 py-2 text-center font-semibold disabled:cursor-not-allowed disabled:opacity-60 ${variantClasses[variant]} ${className}`}
       type={type}
       {...props}
     >

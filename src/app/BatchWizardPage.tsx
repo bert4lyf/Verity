@@ -2,8 +2,21 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Button } from '../components/Button';
-import { Card } from '../components/Card';
+import {
+  ActionBar,
+  ErrorSummary,
+  Notice,
+  PageHeader,
+  StageList,
+} from '../components/DesignSystem';
 import { EvidencePicker } from '../components/EvidencePicker';
+import {
+  DateField,
+  FormField,
+  NumberField,
+  Select,
+  TextField,
+} from '../components/FormField';
 import {
   finishPacking,
   getBatchOrThrow,
@@ -26,18 +39,6 @@ import type {
   StageName,
   StageRecord,
 } from '../types';
-
-const stageIcons: Record<StageName, string> = {
-  source: '🌰',
-  drying: '☀️',
-  roasting: '🔥',
-  kneading_boiling: '🧈',
-  packing: '📦',
-  collection: '🌰',
-  cracking: '🪨',
-  grinding: '🪵',
-  kneading: '🧈',
-};
 
 const skipReasons: Array<[SkipReason, string]> = [
   ['not_available', 'wizard:skipNotAvailable'],
@@ -71,35 +72,42 @@ function stageRecord(
   return records.find((record) => record.stage === stage);
 }
 
-function stageIsValid(stage: StageName, data: StageData): boolean {
+function invalidStageFields(stage: StageName, data: StageData): string[] {
   switch (stage) {
     case 'source':
-      return Boolean(
-        value(data, 'area').trim() &&
-        numberField(value(data, 'quantity')) !== null &&
-        positiveFinite(value(data, 'quantity')) &&
-        value(data, 'collectionDate'),
-      );
+      return [
+        !value(data, 'area').trim() ? 'area' : '',
+        !positiveFinite(value(data, 'quantity')) ? 'quantity' : '',
+        !value(data, 'collectionDate') ? 'collectionDate' : '',
+      ].filter(Boolean);
     case 'drying':
-      return Boolean(value(data, 'dryingStart'));
+      return value(data, 'dryingStart') ? [] : ['dryingStart'];
     case 'roasting':
-      return positiveFinite(value(data, 'roastingDuration'));
+      return positiveFinite(value(data, 'roastingDuration'))
+        ? []
+        : ['roastingDuration'];
     case 'kneading_boiling':
-      return true;
+      return [];
     case 'packing':
-      return (
-        positiveFinite(value(data, 'netWeightKg')) &&
-        Number.isFinite(Number(value(data, 'containerCount'))) &&
-        Number(value(data, 'containerCount')) > 0 &&
-        Number.isInteger(Number(value(data, 'containerCount'))) &&
-        Boolean(value(data, 'containerType')) &&
-        ['A', 'B', 'C', 'unsure'].includes(value(data, 'grade')) &&
-        value(data, 'memberCount').trim() !== '' &&
-        Number.isInteger(Number(value(data, 'memberCount'))) &&
-        Number(value(data, 'memberCount')) >= 0
-      );
+      return [
+        !positiveFinite(value(data, 'netWeightKg')) ? 'netWeightKg' : '',
+        !Number.isFinite(Number(value(data, 'containerCount'))) ||
+        Number(value(data, 'containerCount')) <= 0 ||
+        !Number.isInteger(Number(value(data, 'containerCount')))
+          ? 'containerCount'
+          : '',
+        !value(data, 'containerType') ? 'containerType' : '',
+        !['A', 'B', 'C', 'unsure'].includes(value(data, 'grade'))
+          ? 'grade'
+          : '',
+        value(data, 'memberCount').trim() === '' ||
+        !Number.isInteger(Number(value(data, 'memberCount'))) ||
+        Number(value(data, 'memberCount')) < 0
+          ? 'memberCount'
+          : '',
+      ].filter(Boolean);
     default:
-      return false;
+      return ['stage'];
   }
 }
 
@@ -135,6 +143,7 @@ export function BatchWizardPage() {
   const [stickerInput, setStickerInput] = useState('');
   const [skipReason, setSkipReason] = useState<SkipReason | ''>('');
   const [error, setError] = useState('');
+  const [invalidFields, setInvalidFields] = useState<string[]>([]);
   const [locationUnavailable, setLocationUnavailable] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const currentStage = STAGE_ORDER[currentIndex] ?? 'source';
@@ -223,14 +232,15 @@ export function BatchWizardPage() {
     setData(saved?.data ?? {});
     setSkipReason(saved?.skipReason ?? '');
     setError('');
+    setInvalidFields([]);
     setLocationUnavailable(false);
   }, [currentStage, records]);
 
-  const completedCount = useMemo(
+  const completedStages = useMemo(
     () =>
       STAGE_ORDER.filter((stage) =>
         records.some((record) => record.stage === stage),
-      ).length,
+      ),
     [records],
   );
 
@@ -243,7 +253,10 @@ export function BatchWizardPage() {
 
   async function completeStage() {
     setError('');
-    if (!stageIsValid(currentStage, data)) {
+    setInvalidFields([]);
+    const invalid = invalidStageFields(currentStage, data);
+    if (invalid.length) {
+      setInvalidFields(invalid);
       setError(t('wizard:validation'));
       return;
     }
@@ -251,10 +264,12 @@ export function BatchWizardPage() {
       expectsPhoto &&
       !stageEvidence.some((item) => item.mediaType === 'photo')
     ) {
+      setInvalidFields(['evidence']);
       setError(t('wizard:validation'));
       return;
     }
     if (isPacking && !batch?.code) {
+      setInvalidFields(['code']);
       setError(t('wizard:codeRequired'));
       return;
     }
@@ -338,381 +353,394 @@ export function BatchWizardPage() {
 
   return (
     <div className="space-y-5">
-      <Card className="space-y-5">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <p className="text-sm font-bold uppercase tracking-wide text-earth-700">
-              {t('wizard:step', {
-                current: currentIndex + 1,
-                total: STAGE_ORDER.length,
-              })}
-            </p>
-            <h1 className="text-3xl font-extrabold">
-              {t(`wizard:${currentStage}`)}
-            </h1>
-          </div>
-          <span aria-hidden="true" className="text-5xl">
-            {stageIcons[currentStage]}
-          </span>
-        </div>
+      <StageList
+        completed={completedStages}
+        current={currentStage}
+        onSelect={(stage) => setCurrentIndex(STAGE_ORDER.indexOf(stage))}
+        stages={STAGE_ORDER}
+      />
+      <PageHeader
+        title={t(`wizard:${currentStage}`)}
+        description={t(`wizard:${currentStage}Instruction`)}
+      />
+      <p className="text-base text-muted">
+        {t('wizard:step', {
+          current: currentIndex + 1,
+          total: STAGE_ORDER.length,
+        })}
+      </p>
+      {error && <ErrorSummary>{error}</ErrorSummary>}
 
-        <ol aria-label={t('wizard:title')} className="grid grid-cols-5 gap-2">
-          {STAGE_ORDER.map((stage, index) => {
-            const isAvailable =
-              index === currentIndex ||
-              records.some((record) => record.stage === stage);
-            return (
-              <li key={stage}>
-                <button
-                  aria-current={index === currentIndex ? 'step' : undefined}
-                  aria-label={t('wizard:step', {
-                    current: index + 1,
-                    total: STAGE_ORDER.length,
-                  })}
-                  className={`min-h-touch w-full rounded-lg font-bold ${
-                    index <= completedCount
-                      ? 'bg-earth-700 text-white'
-                      : 'bg-earth-100 text-earth-900'
-                  }`}
-                  disabled={!isAvailable}
-                  onClick={() => setCurrentIndex(index)}
-                  type="button"
-                >
-                  {index + 1}
-                </button>
-              </li>
-            );
-          })}
-        </ol>
+      {storedStageRecord?.skipped && (
+        <Notice kind="warning">{t('batch:skipped')}</Notice>
+      )}
 
-        <p className="text-body-lg">{t(`wizard:${currentStage}Instruction`)}</p>
-
-        {storedStageRecord?.skipped && (
-          <p className="rounded-lg bg-amber-50 p-3 text-amber-950">
-            {t('batch:skipped')}
-          </p>
-        )}
-
-        <div className="space-y-4">
-          {currentStage === 'source' && (
-            <>
-              <label className="block space-y-2 text-lg font-semibold">
-                <span>{t('wizard:sourceArea')}</span>
-                <input
-                  className="min-h-touch w-full rounded-xl border-2 border-earth-300 px-4"
-                  onChange={(event) =>
-                    update('area', event.currentTarget.value)
-                  }
-                  required
-                  value={value(data, 'area')}
-                />
-              </label>
-              <div className="grid gap-3 sm:grid-cols-2">
-                <label className="block space-y-2 text-lg font-semibold">
-                  <span>{t('wizard:quantity')}</span>
-                  <input
-                    className="min-h-touch w-full rounded-xl border-2 border-earth-300 px-4"
-                    min="0.1"
-                    onChange={(event) =>
-                      update('quantity', numberField(event.currentTarget.value))
-                    }
-                    required
-                    step="any"
-                    type="number"
-                    value={value(data, 'quantity')}
-                  />
-                </label>
-                <label className="block space-y-2 text-lg font-semibold">
-                  <span>{t('wizard:unit')}</span>
-                  <select
-                    className="min-h-touch w-full rounded-xl border-2 border-earth-300 bg-white px-4"
-                    onChange={(event) =>
-                      update('unit', event.currentTarget.value)
-                    }
-                    value={value(data, 'unit') || 'bags'}
-                  >
-                    <option value="bags">{t('wizard:bags')}</option>
-                    <option value="kg">{t('wizard:kilograms')}</option>
-                  </select>
-                </label>
-              </div>
-              <label className="block space-y-2 text-lg font-semibold">
-                <span>{t('wizard:collectionDate')}</span>
-                <input
-                  className="min-h-touch w-full rounded-xl border-2 border-earth-300 px-4"
-                  onChange={(event) =>
-                    update('collectionDate', event.currentTarget.value)
-                  }
-                  required
-                  type="date"
-                  value={value(data, 'collectionDate')}
-                />
-              </label>
-            </>
-          )}
-
-          {currentStage === 'drying' && (
+      <div className="space-y-4">
+        {currentStage === 'source' && (
+          <>
+            <FormField
+              error={
+                invalidFields.includes('area')
+                  ? t('wizard:fieldRequired')
+                  : undefined
+              }
+              hint={t('wizard:sourceAreaHint')}
+              label={t('wizard:sourceArea')}
+            >
+              <TextField
+                onChange={(event) => update('area', event.currentTarget.value)}
+                required
+                value={value(data, 'area')}
+              />
+            </FormField>
             <div className="grid gap-3 sm:grid-cols-2">
-              <label className="block space-y-2 text-lg font-semibold">
-                <span>{t('wizard:dryingStart')}</span>
-                <input
-                  className="min-h-touch w-full rounded-xl border-2 border-earth-300 px-4"
+              <FormField
+                error={
+                  invalidFields.includes('quantity')
+                    ? t('wizard:fieldRequired')
+                    : undefined
+                }
+                hint={t('wizard:quantityHint')}
+                label={t('wizard:quantity')}
+              >
+                <NumberField
+                  min="0.1"
                   onChange={(event) =>
-                    update('dryingStart', event.currentTarget.value)
+                    update('quantity', numberField(event.currentTarget.value))
                   }
                   required
-                  type="date"
-                  value={value(data, 'dryingStart')}
+                  step="any"
+                  value={value(data, 'quantity')}
                 />
-              </label>
-              <label className="block space-y-2 text-lg font-semibold">
-                <span>{t('wizard:dryingEnd')}</span>
-                <input
-                  className="min-h-touch w-full rounded-xl border-2 border-earth-300 px-4"
+              </FormField>
+              <FormField label={t('wizard:unit')}>
+                <Select
                   onChange={(event) =>
-                    update('dryingEnd', event.currentTarget.value || null)
+                    update('unit', event.currentTarget.value)
                   }
-                  type="date"
-                  value={value(data, 'dryingEnd')}
-                />
-              </label>
+                  value={value(data, 'unit') || 'bags'}
+                >
+                  <option value="bags">{t('wizard:bags')}</option>
+                  <option value="kg">{t('wizard:kilograms')}</option>
+                </Select>
+              </FormField>
             </div>
-          )}
-
-          {currentStage === 'roasting' && (
-            <label className="block space-y-2 text-lg font-semibold">
-              <span>{t('wizard:roastingDuration')}</span>
-              <input
-                className="min-h-touch w-full rounded-xl border-2 border-earth-300 px-4"
-                min="1"
+            <FormField
+              error={
+                invalidFields.includes('collectionDate')
+                  ? t('wizard:fieldRequired')
+                  : undefined
+              }
+              hint={t('wizard:collectionDateHint')}
+              label={t('wizard:collectionDate')}
+            >
+              <DateField
                 onChange={(event) =>
-                  update(
-                    'roastingDuration',
-                    numberField(event.currentTarget.value),
-                  )
+                  update('collectionDate', event.currentTarget.value)
                 }
                 required
-                type="number"
-                value={value(data, 'roastingDuration')}
+                value={value(data, 'collectionDate')}
               />
-            </label>
-          )}
+            </FormField>
+          </>
+        )}
 
-          {isPacking && (
-            <div className="space-y-4">
-              <label className="block space-y-2 text-lg font-semibold">
-                <span>{t('wizard:netWeight')}</span>
-                <input
-                  className="min-h-touch w-full rounded-xl border-2 border-earth-300 px-4"
-                  min="0.01"
+        {currentStage === 'drying' && (
+          <div className="grid gap-3 sm:grid-cols-2">
+            <FormField
+              error={
+                invalidFields.includes('dryingStart')
+                  ? t('wizard:fieldRequired')
+                  : undefined
+              }
+              hint={t('wizard:dryingStartHint')}
+              label={t('wizard:dryingStart')}
+            >
+              <DateField
+                onChange={(event) =>
+                  update('dryingStart', event.currentTarget.value)
+                }
+                required
+                value={value(data, 'dryingStart')}
+              />
+            </FormField>
+            <FormField
+              hint={t('wizard:dryingEndHint')}
+              label={t('wizard:dryingEnd')}
+            >
+              <DateField
+                onChange={(event) =>
+                  update('dryingEnd', event.currentTarget.value || null)
+                }
+                value={value(data, 'dryingEnd')}
+              />
+            </FormField>
+          </div>
+        )}
+
+        {currentStage === 'roasting' && (
+          <FormField
+            error={
+              invalidFields.includes('roastingDuration')
+                ? t('wizard:fieldRequired')
+                : undefined
+            }
+            hint={t('wizard:roastingDurationHint')}
+            label={t('wizard:roastingDuration')}
+          >
+            <NumberField
+              min="1"
+              onChange={(event) =>
+                update(
+                  'roastingDuration',
+                  numberField(event.currentTarget.value),
+                )
+              }
+              required
+              value={value(data, 'roastingDuration')}
+            />
+          </FormField>
+        )}
+
+        {isPacking && (
+          <div className="space-y-4">
+            <FormField
+              error={
+                invalidFields.includes('netWeightKg')
+                  ? t('wizard:fieldRequired')
+                  : undefined
+              }
+              hint={t('wizard:netWeightHint')}
+              label={t('wizard:netWeight')}
+            >
+              <NumberField
+                min="0.01"
+                onChange={(event) =>
+                  update('netWeightKg', numberField(event.currentTarget.value))
+                }
+                required
+                step="any"
+                value={value(data, 'netWeightKg')}
+              />
+            </FormField>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <FormField
+                error={
+                  invalidFields.includes('containerCount')
+                    ? t('wizard:fieldRequired')
+                    : undefined
+                }
+                hint={t('wizard:containerCountHint')}
+                label={t('wizard:containerCount')}
+              >
+                <NumberField
+                  min="1"
                   onChange={(event) =>
                     update(
-                      'netWeightKg',
+                      'containerCount',
                       numberField(event.currentTarget.value),
                     )
                   }
                   required
-                  step="any"
-                  type="number"
-                  value={value(data, 'netWeightKg')}
+                  value={value(data, 'containerCount')}
                 />
-              </label>
-              <div className="grid gap-3 sm:grid-cols-2">
-                <label className="block space-y-2 text-lg font-semibold">
-                  <span>{t('wizard:containerCount')}</span>
-                  <input
-                    className="min-h-touch w-full rounded-xl border-2 border-earth-300 px-4"
-                    min="1"
-                    onChange={(event) =>
-                      update(
-                        'containerCount',
-                        numberField(event.currentTarget.value),
-                      )
-                    }
-                    required
-                    type="number"
-                    value={value(data, 'containerCount')}
-                  />
-                </label>
-                <label className="block space-y-2 text-lg font-semibold">
-                  <span>{t('wizard:containerType')}</span>
-                  <select
-                    className="min-h-touch w-full rounded-xl border-2 border-earth-300 bg-white px-4"
-                    onChange={(event) =>
-                      update('containerType', event.currentTarget.value)
-                    }
-                    required
-                    value={value(data, 'containerType')}
-                  >
-                    <option value="">{t('common:regions.choose')}</option>
-                    <option value="bucket">{t('wizard:bucket')}</option>
-                    <option value="sack">{t('wizard:sack')}</option>
-                    <option value="tub">{t('wizard:tub')}</option>
-                  </select>
-                </label>
-              </div>
-              <div className="grid gap-3 sm:grid-cols-2">
-                <label className="block space-y-2 text-lg font-semibold">
-                  <span>{t('wizard:grade')}</span>
-                  <select
-                    className="min-h-touch w-full rounded-xl border-2 border-earth-300 bg-white px-4"
-                    onChange={(event) =>
-                      update('grade', event.currentTarget.value)
-                    }
-                    required
-                    value={value(data, 'grade') || 'unsure'}
-                  >
-                    <option value="A">{t('wizard:gradeA')}</option>
-                    <option value="B">{t('wizard:gradeB')}</option>
-                    <option value="C">{t('wizard:gradeC')}</option>
-                    <option value="unsure">{t('wizard:gradeUnsure')}</option>
-                  </select>
-                </label>
-                <label className="block space-y-2 text-lg font-semibold">
-                  <span>{t('wizard:memberCount')}</span>
-                  <input
-                    className="min-h-touch w-full rounded-xl border-2 border-earth-300 px-4"
-                    min="0"
-                    onChange={(event) =>
-                      update(
-                        'memberCount',
-                        numberField(event.currentTarget.value),
-                      )
-                    }
-                    required
-                    type="number"
-                    value={value(data, 'memberCount')}
-                  />
-                </label>
-              </div>
-              <section className="space-y-3 rounded-xl bg-earth-100 p-4">
-                <h2 className="text-xl font-bold">{t('wizard:codeTitle')}</h2>
-                {batch.code ? (
-                  <>
-                    <p className="break-all text-center text-4xl font-extrabold tracking-wider sm:text-5xl">
-                      {batch.code}
-                    </p>
-                    <p className="text-center text-lg">
-                      {t('wizard:writeCode')}
-                    </p>
-                  </>
-                ) : (
-                  <div className="space-y-3">
-                    <Button
-                      className="w-full"
-                      onClick={() => void chooseGeneratedCode()}
-                      variant="secondary"
-                    >
-                      {t('wizard:generateCode')}
-                    </Button>
-                    <label className="block space-y-2 text-lg font-semibold">
-                      <span>{t('wizard:enterStickerCode')}</span>
-                      <input
-                        autoCapitalize="characters"
-                        className="min-h-touch w-full rounded-xl border-2 border-earth-300 px-4 uppercase"
-                        onChange={(event) =>
-                          setStickerInput(event.currentTarget.value.normalize('NFC'))
-                        }
-                        value={stickerInput}
-                      />
-                    </label>
-                    <Button
-                      className="w-full"
-                      onClick={() => void chooseStickerCode()}
-                      variant="secondary"
-                    >
-                      {t('wizard:useStickerCode')}
-                    </Button>
-                  </div>
-                )}
-              </section>
+              </FormField>
+              <FormField
+                error={
+                  invalidFields.includes('containerType')
+                    ? t('wizard:fieldRequired')
+                    : undefined
+                }
+                label={t('wizard:containerType')}
+              >
+                <Select
+                  onChange={(event) =>
+                    update('containerType', event.currentTarget.value)
+                  }
+                  required
+                  value={value(data, 'containerType')}
+                >
+                  <option value="">{t('common:regions.choose')}</option>
+                  <option value="bucket">{t('wizard:bucket')}</option>
+                  <option value="sack">{t('wizard:sack')}</option>
+                  <option value="tub">{t('wizard:tub')}</option>
+                </Select>
+              </FormField>
             </div>
-          )}
-
-          <EvidencePicker
-            key={`${batch.id}-${currentStage}`}
-            allowVideo={
-              currentStage === 'roasting' || currentStage === 'kneading_boiling'
-            }
-            evidence={stageEvidence}
-            onEvidenceChange={(items) => {
-              items.forEach((item) => previewUrls.current.add(item.previewUrl));
-              setEvidenceByStage((current) => ({
-                ...current,
-                [currentStage]: items,
-              }));
-            }}
-          />
-        </div>
-
-        {locationUnavailable && (
-          <p className="rounded-lg bg-amber-50 p-3 text-amber-950">
-            {t('wizard:locationUnavailable')}
-          </p>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <FormField
+                error={
+                  invalidFields.includes('grade')
+                    ? t('wizard:fieldRequired')
+                    : undefined
+                }
+                label={t('wizard:grade')}
+              >
+                <Select
+                  onChange={(event) =>
+                    update('grade', event.currentTarget.value)
+                  }
+                  required
+                  value={value(data, 'grade') || 'unsure'}
+                >
+                  <option value="A">{t('wizard:gradeA')}</option>
+                  <option value="B">{t('wizard:gradeB')}</option>
+                  <option value="C">{t('wizard:gradeC')}</option>
+                  <option value="unsure">{t('wizard:gradeUnsure')}</option>
+                </Select>
+              </FormField>
+              <FormField
+                error={
+                  invalidFields.includes('memberCount')
+                    ? t('wizard:fieldRequired')
+                    : undefined
+                }
+                hint={t('wizard:memberCountHint')}
+                label={t('wizard:memberCount')}
+              >
+                <NumberField
+                  min="0"
+                  onChange={(event) =>
+                    update(
+                      'memberCount',
+                      numberField(event.currentTarget.value),
+                    )
+                  }
+                  required
+                  value={value(data, 'memberCount')}
+                />
+              </FormField>
+            </div>
+            <section className="space-y-3 border-2 border-strong-border bg-surface p-4">
+              <h2 className="text-heading-sm">{t('wizard:codeTitle')}</h2>
+              {batch.code ? (
+                <>
+                  <p className="break-all text-center font-mono text-[32px] font-bold leading-tight tracking-[0.08em] sm:text-[40px] sm:tracking-[0.12em] [font-variant-numeric:tabular-nums]">
+                    {batch.code}
+                  </p>
+                  <p className="text-center">{t('wizard:writeCode')}</p>
+                </>
+              ) : (
+                <div className="space-y-3">
+                  {invalidFields.includes('code') && (
+                    <p className="text-error">{t('wizard:fieldRequired')}</p>
+                  )}
+                  <Button
+                    className="w-full"
+                    onClick={() => void chooseGeneratedCode()}
+                    variant="secondary"
+                  >
+                    {t('wizard:generateCode')}
+                  </Button>
+                  <FormField
+                    hint={t('wizard:stickerCodeHint')}
+                    label={t('wizard:enterStickerCode')}
+                  >
+                    <TextField
+                      autoCapitalize="characters"
+                      className="uppercase"
+                      onChange={(event) =>
+                        setStickerInput(
+                          event.currentTarget.value.normalize('NFC'),
+                        )
+                      }
+                      value={stickerInput}
+                    />
+                  </FormField>
+                  <Button
+                    className="w-full"
+                    onClick={() => void chooseStickerCode()}
+                    variant="secondary"
+                  >
+                    {t('wizard:useStickerCode')}
+                  </Button>
+                </div>
+              )}
+            </section>
+          </div>
         )}
-        {error && (
-          <p
-            aria-live="polite"
-            className="rounded-lg bg-red-50 p-3 text-red-900"
-          >
-            {error}
-          </p>
-        )}
 
-        <div className="grid gap-3 sm:grid-cols-2">
+        <EvidencePicker
+          key={`${batch.id}-${currentStage}`}
+          allowVideo={
+            currentStage === 'roasting' || currentStage === 'kneading_boiling'
+          }
+          evidence={stageEvidence}
+          fieldError={
+            invalidFields.includes('evidence')
+              ? t('wizard:fieldRequired')
+              : undefined
+          }
+          onEvidenceChange={(items) => {
+            items.forEach((item) => previewUrls.current.add(item.previewUrl));
+            setEvidenceByStage((current) => ({
+              ...current,
+              [currentStage]: items,
+            }));
+          }}
+        />
+      </div>
+
+      {locationUnavailable && (
+        <Notice kind="warning">{t('wizard:locationUnavailable')}</Notice>
+      )}
+
+      {!isPacking && (
+        <details className="border border-border bg-surface p-4">
+          <summary className="min-h-touch cursor-pointer py-3 font-semibold">
+            {t('wizard:skip')}
+          </summary>
+          <div className="mt-3 space-y-3">
+            <FormField label={t('wizard:skipReason')}>
+              <Select
+                onChange={(event) =>
+                  setSkipReason(
+                    isSkipReason(event.currentTarget.value)
+                      ? event.currentTarget.value
+                      : '',
+                  )
+                }
+                value={skipReason}
+              >
+                <option value="">{t('wizard:skipChoose')}</option>
+                {skipReasons.map(([reason, key]) => (
+                  <option key={reason} value={reason}>
+                    {t(key)}
+                  </option>
+                ))}
+              </Select>
+            </FormField>
+            <Button
+              className="w-full"
+              disabled={!skipReason}
+              onClick={() => void skipStage()}
+              variant="secondary"
+            >
+              {t('wizard:skip')}
+            </Button>
+          </div>
+        </details>
+      )}
+      <ActionBar>
+        <div className="mx-auto flex max-w-[1120px] flex-col-reverse gap-3 sm:flex-row sm:justify-end">
           {currentIndex > 0 && (
-            <Button className="w-full" onClick={goBack} variant="secondary">
+            <Button
+              className="w-full sm:w-auto"
+              onClick={goBack}
+              variant="secondary"
+            >
               {t('wizard:back')}
             </Button>
           )}
           <Button
-            className="w-full"
+            className="w-full sm:w-auto"
             disabled={isPacking && !batch.code}
             onClick={() => void completeStage()}
           >
-            {t(isPacking ? 'wizard.finish' : 'wizard.continue')}
+            {t(isPacking ? 'wizard:finish' : 'wizard:continue')}
           </Button>
         </div>
-
-        {!isPacking && (
-          <details className="rounded-xl border border-earth-200 p-4">
-            <summary className="min-h-touch cursor-pointer py-3 text-lg font-semibold">
-              {t('wizard:skip')}
-            </summary>
-            <div className="mt-3 space-y-3">
-              <label className="block space-y-2 text-lg font-semibold">
-                <span>{t('wizard:skipReason')}</span>
-                <select
-                  className="min-h-touch w-full rounded-xl border-2 border-earth-300 bg-white px-4"
-                  onChange={(event) =>
-                    setSkipReason(
-                      isSkipReason(event.currentTarget.value)
-                        ? event.currentTarget.value
-                        : '',
-                    )
-                  }
-                  value={skipReason}
-                >
-                  <option value="">{t('wizard:skipChoose')}</option>
-                  {skipReasons.map(([reason, key]) => (
-                    <option key={reason} value={reason}>
-                      {t(key)}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <Button
-                className="w-full"
-                disabled={!skipReason}
-                onClick={() => void skipStage()}
-                variant="secondary"
-              >
-                {t('wizard:skip')}
-              </Button>
-            </div>
-          </details>
-        )}
-      </Card>
+      </ActionBar>
     </div>
   );
 }

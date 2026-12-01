@@ -1,15 +1,10 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Languages } from 'lucide-react';
 import { Button } from './Button';
-import { Card } from './Card';
-import {
-  changeAppLanguage,
-  LocaleUnavailableError,
-} from '../i18n/config';
-import {
-  getVisibleLocales,
-  isLocaleCode,
-} from '../i18n/locales';
+import { PageHeader } from './DesignSystem';
+import { changeAppLanguage, LocaleUnavailableError } from '../i18n/config';
+import { getVisibleLocales, isLocaleCode } from '../i18n/locales';
 
 interface LanguageSwitcherProps {
   screen?: boolean;
@@ -22,9 +17,7 @@ export function LanguageSwitcher({
 }: LanguageSwitcherProps) {
   const { i18n, t } = useTranslation();
   const [notice, setNotice] = useState('');
-  const language = isLocaleCode(i18n.language ?? '')
-    ? i18n.language
-    : 'en';
+  const language = isLocaleCode(i18n.language ?? '') ? i18n.language : 'en';
 
   async function selectLanguage(value: string) {
     if (!isLocaleCode(value)) {
@@ -45,14 +38,19 @@ export function LanguageSwitcher({
 
   const picker = (
     <label
-      className={`flex min-h-touch items-center gap-2 text-sm font-semibold text-earth-900 ${
-        screen ? 'flex-col items-stretch text-lg' : ''
+      className={`flex min-h-touch items-center gap-2 text-sm font-semibold text-ink ${
+        screen
+          ? 'flex-col items-stretch text-lg'
+          : 'max-sm:flex-col max-sm:items-stretch'
       }`}
     >
-      <span>{t('common:language.select')}</span>
+      <span className="flex items-center gap-2">
+        <Languages aria-hidden="true" size={24} strokeWidth={1.75} />
+        {t('common:language.select')}
+      </span>
       <select
         aria-label={t('common:language.select')}
-        className="min-h-touch rounded-lg border border-earth-300 bg-white px-3 text-base"
+        className="form-control min-h-touch w-full text-base"
         onChange={(event) => void selectLanguage(event.currentTarget.value)}
         value={language}
       >
@@ -60,7 +58,7 @@ export function LanguageSwitcher({
           const label =
             locale.nativeName === locale.englishName
               ? locale.nativeName
-              : `${locale.nativeName} — ${locale.englishName}`;
+              : `${locale.nativeName} (${locale.englishName})`;
           return (
             <option key={locale.code} value={locale.code}>
               {label}
@@ -76,34 +74,26 @@ export function LanguageSwitcher({
 
   if (screen) {
     return (
-      <Card className="space-y-5">
-        <div>
-          <h1 className="text-3xl font-extrabold">
-            {t('setup:languageTitle')}
-          </h1>
-          <p className="mt-2 text-body-lg">
-            {t('setup:languageDescription')}
-          </p>
-        </div>
+      <section className="max-w-reading space-y-5">
+        <PageHeader
+          title={t('setup:languageTitle')}
+          description={t('setup:languageDescription')}
+        />
         {picker}
-        <p aria-live="polite" className="min-h-6 text-sm text-earth-700">
+        <p aria-live="polite" className="min-h-6 text-base text-muted">
           {notice}
         </p>
-        <Button
-          className="w-full"
-          disabled={!onContinue}
-          onClick={onContinue}
-        >
+        <Button className="w-full" disabled={!onContinue} onClick={onContinue}>
           {t('setup:continueLanguage')}
         </Button>
-      </Card>
+      </section>
     );
   }
 
   return (
     <div className="flex flex-col items-start gap-1">
       {picker}
-      <span aria-live="polite" className="text-xs text-earth-700">
+      <span aria-live="polite" className="text-xs text-muted">
         {notice}
       </span>
     </div>

@@ -818,5 +818,310 @@
     "where": "SMS enquiry and response templates",
     "reader": "Processor or buyer receiving a text message",
     "meaning": "Your enquiry was declined. Thank you for your interest."
+  },
+  "common:home.purpose": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "A local record of how each batch of shea butter was prepared."
+  },
+  "common:home.forProcessors": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "For shea processors"
+  },
+  "common:home.processorDescription": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Record each stage of a batch on this phone, with or without internet."
+  },
+  "common:home.openProcessor": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Open processor workspace"
+  },
+  "common:home.forBuyers": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "For buyers"
+  },
+  "common:home.buyerDescription": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Review batch records and the evidence shared by processors."
+  },
+  "common:home.openBuyer": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "View batch records"
+  },
+  "common:processor.startNewBatch": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Start a new batch"
+  },
+  "common:processor.viewBatches": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "View my batches"
+  },
+  "common:processor.hideBatches": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Hide my batches"
+  },
+  "common:processor.syncStatus": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Sync status"
+  },
+  "common:processor.notStarted": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Not started"
+  },
+  "common:processor.batchRowDescription": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "{{status}}. Stage reached: {{stage}}."
+  },
+  "common:processor.stageReached": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Stage reached"
+  },
+  "common:market.filters": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Filters"
+  },
+  "common:market.region": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Region"
+  },
+  "common:market.allRegions": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "All regions"
+  },
+  "common:market.grade": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Grade"
+  },
+  "common:market.allGrades": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "All grades"
+  },
+  "common:market.trustLevel": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Trust level"
+  },
+  "common:market.anyTrust": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Any trust level"
+  },
+  "common:market.results": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Batch records"
+  },
+  "common:market.code": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Batch Code"
+  },
+  "common:market.weight": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Weight"
+  },
+  "common:market.noResults": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Batch records will appear here when the service is available."
+  },
+  "common:passport.trustExplanation": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "This level shows how much evidence was recorded. It is not a certification."
+  },
+  "common:passport.trustUnavailable": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Trust level is not available for this record."
+  },
+  "common:passport.summary": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Batch summary"
+  },
+  "common:passport.region": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Region"
+  },
+  "common:passport.grade": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Grade"
+  },
+  "common:passport.weight": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Net weight"
+  },
+  "common:passport.journey": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Evidence timeline"
+  },
+  "common:passport.documents": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Documents"
+  },
+  "common:passport.documentType": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Document type"
+  },
+  "common:passport.issuedBy": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Issued by"
+  },
+  "common:passport.date": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Date"
+  },
+  "common:passport.noDocuments": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "No documents have been added."
+  },
+  "common:passport.enquiry": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Ask about this batch"
+  },
+  "common:passport.enquiryDescription": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Enquiry options will be available in a later phase."
+  },
+  "common:passport.notAvailable": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Not available"
+  },
+  "common:passport.noEvidence": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "No evidence has been added."
+  },
+  "common:status.offlineSaved": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Offline, saved on this phone"
+  },
+  "common:form.errorSummary": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "There is a problem"
+  },
+  "wizard:stageComplete": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Complete"
+  },
+  "wizard:stageCurrent": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Current step"
+  },
+  "wizard:stageUpcoming": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Upcoming"
+  },
+  "wizard:stageAria": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "{{name}}. {{status}}"
+  },
+  "wizard:fieldRequired": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Enter a valid value for this field."
+  },
+  "wizard:sourceAreaHint": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Use a nearby area or village name. Exact location is optional."
+  },
+  "wizard:quantityHint": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Enter the amount collected."
+  },
+  "wizard:collectionDateHint": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Choose the date the shea nuts were collected."
+  },
+  "wizard:dryingStartHint": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Choose the date drying began."
+  },
+  "wizard:dryingEndHint": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Leave this blank if drying is still in progress."
+  },
+  "wizard:roastingDurationHint": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Enter the time spent roasting."
+  },
+  "wizard:netWeightHint": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Enter the total weight of the packed shea butter."
+  },
+  "wizard:containerCountHint": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Enter the number of packed containers."
+  },
+  "wizard:memberCountHint": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Enter how many members contributed to this batch."
+  },
+  "wizard:stickerCodeHint": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Enter the code printed in your sticker book."
+  },
+  "batch:locationRecorded": {
+    "where": "Processor batch detail and timeline",
+    "reader": "Processor reviewing a saved batch",
+    "meaning": "Approximate location was recorded."
+  },
+  "batch:locationNotRecorded": {
+    "where": "Processor batch detail and timeline",
+    "reader": "Processor reviewing a saved batch",
+    "meaning": "Location was not recorded."
+  },
+  "batch:skipReasonText": {
+    "where": "Processor batch detail and timeline",
+    "reader": "Processor reviewing a saved batch",
+    "meaning": "{{label}}: {{reason}}"
   }
 }

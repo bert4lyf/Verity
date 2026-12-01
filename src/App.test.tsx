@@ -2,12 +2,17 @@ import 'fake-indexeddb/auto';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { I18nextProvider } from 'react-i18next';
 import { MemoryRouter } from 'react-router-dom';
-import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import {
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from 'vitest';
 import { App } from './App';
-import i18n, {
-  changeAppLanguage,
-  initializeI18n,
-} from './i18n/config';
+import i18n, { changeAppLanguage, initializeI18n } from './i18n/config';
 import common from './i18n/locales/en/common.json';
 import setup from './i18n/locales/en/setup.json';
 import wizard from './i18n/locales/en/wizard.json';
@@ -66,9 +71,13 @@ describe('app shell', () => {
   it('renders the landing page with its localized entry points', () => {
     const markup = renderAt('/');
 
-    expect(markup).toContain('Every batch has a story.');
-    expect(markup).toContain('I am a processor');
-    expect(markup).toContain('I am a buyer');
+    expect(markup).toContain(
+      'A local record of how each batch of shea butter was prepared.',
+    );
+    expect(markup).toContain('For shea processors');
+    expect(markup).toContain('For buyers');
+    expect(markup).toContain('Open processor workspace');
+    expect(markup).toContain('View batch records');
   });
 
   it.each([
@@ -90,7 +99,11 @@ describe('app shell', () => {
     } else {
       expect(markup).not.toContain('value="dag"');
     }
-    expect(markup).toContain('Every batch has a story.');
-    expect(i18n.t('common:home.title')).toBe('Every batch has a story.');
+    expect(markup).toContain(
+      'A local record of how each batch of shea butter was prepared.',
+    );
+    expect(i18n.t('common:home.purpose')).toBe(
+      'A local record of how each batch of shea butter was prepared.',
+    );
   });
 });

@@ -42,14 +42,18 @@ Draft languages are hidden from the picker by default. Set `VITE_SHOW_DRAFT_LANG
 
 Noto Sans is self-hosted through `@fontsource/noto-sans` so Latin Extended and IPA characters remain available offline without a font CDN.
 
+`lucide-react` supplies the small set of consistent 24px functional icons used for camera capture, connectivity, document rows, and status labels.
+
+The shared visual system uses CSS variables and Tailwind tokens for the registry palette, accessible focus treatment, and trust-level labels. `pnpm lint` also checks that UI components do not add raw hex colors, shadows, or gradients.
+
 Audio plumbing reads `src/i18n/audio-manifest.json` and looks for `public/audio/{language}/{key}.opus`, falling back to `.mp3`. Keep the target below 2 MB of audio per language. Audio playback is not implemented.
 
 ## Environment variables
 
-| Variable                 | Purpose                                   |
-| ------------------------ | ----------------------------------------- |
-| `VITE_SUPABASE_URL`      | Supabase project URL                      |
-| `VITE_SUPABASE_ANON_KEY` | Supabase publishable/anonymous client key |
+| Variable                    | Purpose                                                       |
+| --------------------------- | ------------------------------------------------------------- |
+| `VITE_SUPABASE_URL`         | Supabase project URL                                          |
+| `VITE_SUPABASE_ANON_KEY`    | Supabase publishable/anonymous client key                     |
 | `VITE_SHOW_DRAFT_LANGUAGES` | Show draft local languages in the picker; defaults to `false` |
 
 Never put a Supabase service-role key or other secret in a `VITE_` variable.

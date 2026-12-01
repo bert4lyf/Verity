@@ -3,25 +3,141 @@
 @tailwind utilities;
 
 :root {
-  font-family: 'Noto Sans', ui-sans-serif, system-ui, sans-serif;
-  color: #2f251c;
-  background: #faf7f0;
+  font-family: 'Noto Sans', sans-serif;
+  color: var(--text);
+  background: var(--page-background);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+  --page-background: #f2f4f3;
+  --surface: #ffffff;
+  --border: #c4cdc8;
+  --strong-border: #7a8a82;
+  --text: #17211c;
+  --muted-text: #4b5a53;
+  --primary: #17543a;
+  --primary-hover: #0f3d2a;
+  --focus-ring: #b8791b;
+  --error: #b42318;
+  --error-background: #fdecea;
+  --success: #17543a;
+  --success-background: #e3f1e8;
+  --warning: #8a5a00;
+  --warning-background: #fff4dc;
+  --trust-self: #8a5a00;
+  --trust-self-background: #fff4dc;
+  --trust-evidence: #17543a;
+  --trust-evidence-background: #e3f1e8;
+  --trust-verified: #0b4f8a;
+  --trust-verified-background: #e2eef8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-bottom: 7rem;
 }
 
 body {
-  min-width: 320px;
   min-height: 100vh;
   margin: 0;
+  background: var(--page-background);
 }
 
 button,
-select {
+input,
+select,
+textarea {
   font: inherit;
 }
 
+button,
+a,
+input,
+select,
+textarea,
+summary,
+[role='button'] {
+  outline-offset: 2px;
+}
+
 :focus-visible {
-  outline: 3px solid #1d4ed8;
-  outline-offset: 3px;
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+::selection {
+  color: var(--surface);
+  background: var(--primary);
+}
+
+.registry-container {
+  width: min(100% - 32px, 1120px);
+  margin-inline: auto;
+}
+
+.processor-type {
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.buyer-type {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.form-control {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid var(--strong-border);
+  border-radius: 4px;
+  padding: 10px 12px;
+  color: var(--text);
+  background: var(--surface);
+}
+
+.form-control:disabled {
+  color: var(--muted-text);
+  background: var(--page-background);
+}
+
+.file-capture:focus-within {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.panel {
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: var(--surface);
+}
+
+.action-bar {
+  position: sticky;
+  z-index: 10;
+  bottom: 0;
+  margin: 16px -16px -16px;
+  border-top: 1px solid var(--border);
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  background: var(--surface);
+}
+
+@media (min-width: 768px) {
+  .registry-container {
+    width: min(100% - 48px, 1120px);
+  }
+
+  .action-bar {
+    margin-inline: -24px;
+    padding-inline: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
 }

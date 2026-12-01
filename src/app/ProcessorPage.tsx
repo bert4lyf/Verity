@@ -3,18 +3,16 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '../components/Button';
-import { Card } from '../components/Card';
+import { ErrorSummary, Notice, PageHeader } from '../components/DesignSystem';
+import { FormField, Select, TextField } from '../components/FormField';
 import { LanguageSwitcher } from '../components/LanguageSwitcher';
-import { StatusPill } from '../components/StatusPill';
-import {
-  db,
-  getCooperativeProfile,
-  saveCooperativeProfile,
-} from '../lib/db';
+import { StatusLabel } from '../components/StatusLabel';
+import { db, getCooperativeProfile, saveCooperativeProfile } from '../lib/db';
 import { createBatch } from '../lib/batches';
 import { suggestPrefix } from '../lib/code';
 import { isLocaleCode } from '../i18n/locales';
 import { normalizeUserText } from '../lib/evidence';
+import { getBatchStageRecords, STAGE_ORDER } from '../lib/batches';
 import type { Batch, CooperativeProfile } from '../types';
 
 const regions = [
@@ -40,6 +38,7 @@ function CooperativeSetup({
   const [prefix, setPrefix] = useState('');
   const [prefixEdited, setPrefixEdited] = useState(false);
   const [error, setError] = useState('');
+  const [submitted, setSubmitted] = useState(false);
 
   function updateName(value: string) {
     setName(normalizeUserText(value));
@@ -50,6 +49,7 @@ function CooperativeSetup({
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    setSubmitted(true);
     setError('');
     if (!name.trim() || !isRegion(region) || !/^[A-Z]{3}$/.test(prefix)) {
       setError(t('setup:profileError'));
@@ -67,6 +67,7 @@ function CooperativeSetup({
     };
     try {
       await saveCooperativeProfile(profile);
+      window.dispatchEvent(new Event('cooperative-profile-updated'));
       onSaved(profile);
     } catch {
       setError(t('setup:profileError'));
@@ -74,30 +75,27 @@ function CooperativeSetup({
   }
 
   return (
-    <Card className="space-y-5">
-      <div>
-        <h1 className="text-3xl font-extrabold">{t('setup:title')}</h1>
-        <p className="mt-2 text-body-lg">{t('setup:description')}</p>
-      </div>
+    <section className="max-w-reading">
+      <PageHeader
+        title={t('setup:title')}
+        description={t('setup:description')}
+      />
+      {error && <ErrorSummary>{error}</ErrorSummary>}
       <form
         className="space-y-5"
         noValidate
         onSubmit={(event) => void submit(event)}
       >
-        <label className="block space-y-2 text-lg font-semibold">
-          <span>{t('setup:cooperativeName')}</span>
-          <input
+        <FormField label={t('setup:cooperativeName')}>
+          <TextField
             autoComplete="organization"
-            className="min-h-touch w-full rounded-xl border-2 border-earth-300 px-4"
             onChange={(event) => updateName(event.currentTarget.value)}
             required
             value={name}
           />
-        </label>
-        <label className="block space-y-2 text-lg font-semibold">
-          <span>{t('setup:region')}</span>
-          <select
-            className="min-h-touch w-full rounded-xl border-2 border-earth-300 bg-white px-4"
+        </FormField>
+        <FormField label={t('setup:region')}>
+          <Select
             onChange={(event) => setRegion(event.currentTarget.value)}
             required
             value={region}
@@ -108,13 +106,11 @@ function CooperativeSetup({
                 {t(key)}
               </option>
             ))}
-          </select>
-        </label>
-        <label className="block space-y-2 text-lg font-semibold">
-          <span>{t('setup:prefix')}</span>
-          <input
+          </Select>
+        </FormField>
+        <FormField label={t('setup:prefix')}>
+          <TextField
             autoCapitalize="characters"
-            className="min-h-touch w-full rounded-xl border-2 border-earth-300 px-4 uppercase"
             maxLength={3}
             onChange={(event) => {
               setPrefixEdited(true);
@@ -127,22 +123,15 @@ function CooperativeSetup({
             }}
             pattern="[A-Za-z]{3}"
             required
+            aria-invalid={submitted && !/^[A-Z]{3}$/.test(prefix)}
             value={prefix}
           />
-        </label>
-        {error && (
-          <p
-            aria-live="polite"
-            className="rounded-lg bg-red-50 p-3 text-red-900"
-          >
-            {error}
-          </p>
-        )}
+        </FormField>
         <Button className="w-full" type="submit">
           {t('setup:saveProfile')}
         </Button>
       </form>
-    </Card>
+    </section>
   );
 }
 
@@ -153,10 +142,8 @@ export function ProcessorPage() {
   const [loaded, setLoaded] = useState(false);
   const [languageChosen, setLanguageChosen] = useState(false);
   const [batches, setBatches] = useState<Batch[]>([]);
+  const [stageByBatch, setStageByBatch] = useState<Record<string, string>>({});
   const [showBatches, setShowBatches] = useState(false);
-  const [isOnline, setIsOnline] = useState(
-    () => typeof navigator === 'undefined' || navigator.onLine,
-  );
   const [error, setError] = useState('');
 
   useEffect(() => {
@@ -175,14 +162,8 @@ export function ProcessorPage() {
         }
       });
 
-    const updateStatus = () => setIsOnline(navigator.onLine);
-    window.addEventListener('online', updateStatus);
-    window.addEventListener('offline', updateStatus);
-
     return () => {
       active = false;
-      window.removeEventListener('online', updateStatus);
-      window.removeEventListener('offline', updateStatus);
     };
   }, [t]);
 
@@ -199,7 +180,21 @@ export function ProcessorPage() {
           right.createdAt.localeCompare(left.createdAt),
         ),
       )
-      .then(setBatches)
+      .then(async (items) => {
+        setBatches(items);
+        const stages = await Promise.all(
+          items.map(async (batch) => {
+            const records = await getBatchStageRecords(batch.id);
+            const count = records.length;
+            const stage = count ? STAGE_ORDER[Math.min(count - 1, 4)] : null;
+            return [
+              batch.id,
+              stage ? t(`wizard:${stage}`) : t('common:processor.notStarted'),
+            ] as const;
+          }),
+        );
+        setStageByBatch(Object.fromEntries(stages));
+      })
       .catch(() => setError(t('common:processor.batchError')));
   }, [profile, showBatches, t]);
 
@@ -229,71 +224,56 @@ export function ProcessorPage() {
   if (!profile) {
     if (!languageChosen) {
       return (
-        <LanguageSwitcher
-          onContinue={() => setLanguageChosen(true)}
-          screen
-        />
+        <LanguageSwitcher onContinue={() => setLanguageChosen(true)} screen />
       );
     }
     if (error) {
-      return (
-        <Card>
-          <p aria-live="polite" className="text-red-900">
-            {error}
-          </p>
-        </Card>
-      );
+      return <ErrorSummary>{error}</ErrorSummary>;
     }
     return <CooperativeSetup onSaved={setProfile} />;
   }
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <p className="font-semibold text-earth-700">{profile.name}</p>
-          <h1 className="text-3xl font-extrabold">{t('common:processor.title')}</h1>
-        </div>
-        <StatusPill status={isOnline ? 'online' : 'offline'} />
-      </div>
-      <p className="text-base text-earth-700">{t('common:processor.offlineHelp')}</p>
+      <PageHeader
+        title={t('common:processor.title')}
+        description={t('common:processor.offlineHelp')}
+      />
       <div className="grid gap-3 sm:grid-cols-2">
-        <Button
-          className="min-h-20 w-full text-xl"
-          onClick={() => void startBatch()}
-        >
-          <span aria-hidden="true" className="mr-3 text-3xl">
-            🌰
-          </span>
-          {t('common:processor.newBatch')}
+        <Button className="w-full text-lg" onClick={() => void startBatch()}>
+          {t('common:processor.startNewBatch')}
         </Button>
         <Button
-          className="min-h-20 w-full text-xl"
+          className="w-full text-lg"
           onClick={() => setShowBatches((shown) => !shown)}
           variant="secondary"
         >
-          <span aria-hidden="true" className="mr-3 text-3xl">
-            📋
-          </span>
-          {t('common:processor.myBatches')}
+          {t(
+            showBatches
+              ? 'common:processor.hideBatches'
+              : 'common:processor.viewBatches',
+          )}
         </Button>
       </div>
       {error && (
-        <p aria-live="polite" className="rounded-lg bg-red-50 p-3 text-red-900">
+        <Notice kind="error" role="alert">
           {error}
-        </p>
+        </Notice>
       )}
       {showBatches && (
-        <section aria-label={t('common:processor.myBatches')} className="space-y-3">
-          <h2 className="text-2xl font-bold">{t('common:processor.myBatches')}</h2>
+        <section
+          aria-label={t('common:processor.myBatches')}
+          className="space-y-2"
+        >
+          <h2 className="text-heading-md">{t('common:processor.myBatches')}</h2>
           {batches.length === 0 ? (
-            <Card>
-              <p className="text-body-lg">{t('common:processor.noBatches')}</p>
-            </Card>
+            <p className="border-y border-border py-4">
+              {t('common:processor.noBatches')}
+            </p>
           ) : (
             batches.map((batch) => (
               <button
-                className="flex min-h-touch w-full flex-wrap items-center justify-between gap-3 rounded-xl border border-earth-200 bg-white p-4 text-left shadow-sm"
+                className="flex min-h-touch w-full flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-border bg-transparent py-4 text-left"
                 key={batch.id}
                 onClick={() =>
                   navigate(
@@ -304,20 +284,27 @@ export function ProcessorPage() {
                 }
                 type="button"
               >
-                <span className="space-y-1">
-                  <span className="block text-lg font-bold">
+                <span className="min-w-0 flex-1 space-y-1">
+                  <span className="block break-words text-lg font-semibold">
                     {batch.code || t('common:processor.noCode')}
                   </span>
-                  <span className="block text-sm text-earth-700">
-                    {t(
-                      batch.status === 'packed'
-                        ? 'common:processor.packed'
-                        : 'common:processor.inProgress',
-                    )}{' '}
-                    · {formatDate(batch.createdAt)}
+                  <span className="block text-base text-muted">
+                    {t('common:processor.batchRowDescription', {
+                      status: t(
+                        batch.status === 'packed'
+                          ? 'common:processor.packed'
+                          : 'common:processor.inProgress',
+                      ),
+                      stage:
+                        stageByBatch[batch.id] ??
+                        t('common:processor.notStarted'),
+                    })}
+                  </span>
+                  <span className="block text-base text-muted">
+                    {formatDate(batch.createdAt)}
                   </span>
                 </span>
-                <StatusPill status={batch.syncStatus} />
+                <StatusLabel status={batch.syncStatus} />
               </button>
             ))
           )}

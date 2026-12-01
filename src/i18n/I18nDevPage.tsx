@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Card } from '../components/Card';
 import { localeNamespaces, localeRegistry } from './locales';
 
 interface TranslationRow {
@@ -33,7 +32,10 @@ function flattenStrings(value: Resource, prefix = ''): Array<[string, string]> {
   });
 }
 
-async function loadResource(language: string, namespace: string): Promise<Resource> {
+async function loadResource(
+  language: string,
+  namespace: string,
+): Promise<Resource> {
   const response = await fetch(
     `${import.meta.env.BASE_URL}i18n/${language}/${namespace}.json`,
   );
@@ -56,10 +58,10 @@ export function I18nDevPage() {
       try {
         const [english, languages] = await Promise.all([
           Promise.all(
-            localeNamespaces.map(async (namespace) => [
-              namespace,
-              await loadResource('en', namespace),
-            ] as const),
+            localeNamespaces.map(
+              async (namespace) =>
+                [namespace, await loadResource('en', namespace)] as const,
+            ),
           ),
           Promise.all(
             localeRegistry.map(async (locale) => {
@@ -131,16 +133,20 @@ export function I18nDevPage() {
   return (
     <div className="space-y-5">
       <h1 className="text-3xl font-extrabold">{t('common:devI18n.title')}</h1>
-      <Card className="space-y-4">
+      <section className="panel space-y-4 p-4 sm:p-6">
         <h2 className="text-2xl font-bold">{t('common:devI18n.coverage')}</h2>
         <div className="grid gap-3 sm:grid-cols-2">
           {coverage.map((language) => (
-            <div className="rounded-lg bg-earth-50 p-3" key={language.code}>
+            <div
+              className="border border-border bg-surface p-3"
+              key={language.code}
+            >
               <p className="font-bold">
-                {language.nativeName} — {language.englishName}
+                {language.nativeName} ({language.englishName})
               </p>
               <p>
-                {t('common:devI18n.status')}: {t(`common:language.${language.status}`)}
+                {t('common:devI18n.status')}:{' '}
+                {t(`common:language.${language.status}`)}
               </p>
               <p>
                 {t('common:devI18n.coverage')}: {language.coverage.toFixed(1)}%
@@ -148,15 +154,15 @@ export function I18nDevPage() {
             </div>
           ))}
         </div>
-      </Card>
-      <Card className="space-y-3">
+      </section>
+      <section className="panel space-y-3 p-4 sm:p-6">
         <p className="break-words text-xl font-bold">
           {t('common:devI18n.specialCharacters')}: ɛ ɔ ŋ ɣ ʒ ɩ ʋ Ɛ Ɔ Ŋ Ɣ
         </p>
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-left">
             <thead>
-              <tr className="border-b-2 border-earth-300">
+              <tr className="border-b-2 border-strong-border">
                 <th className="p-2">{t('common:devI18n.namespace')}</th>
                 <th className="p-2">{t('common:devI18n.key')}</th>
                 <th className="p-2">{t('common:devI18n.english')}</th>
@@ -166,7 +172,7 @@ export function I18nDevPage() {
             <tbody>
               {rows.map((row) => (
                 <tr
-                  className="border-b border-earth-200 align-top"
+                  className="border-b border-border align-top"
                   key={`${row.namespace}:${row.key}`}
                 >
                   <td className="p-2">{row.namespace}</td>
@@ -178,7 +184,7 @@ export function I18nDevPage() {
             </tbody>
           </table>
         </div>
-      </Card>
+      </section>
     </div>
   );
 }
