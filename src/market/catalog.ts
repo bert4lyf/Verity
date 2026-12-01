@@ -1,6 +1,7 @@
 import { computeCheck } from '../lib/code';
 import { createSupabaseClient } from '../lib/supabase';
 import type { Grade, StageName, TrustLevel } from '../types';
+import { getDemoEvidence } from './demoEvidence';
 
 export interface PublicBatch {
   code: string;
@@ -12,6 +13,7 @@ export interface PublicBatch {
     stage: StageName;
     media_type: string;
     captured_at: string;
+    illustration?: ReturnType<typeof getDemoEvidence>[number]['illustration'];
   }[];
   document_types: string[];
 }
@@ -36,24 +38,18 @@ function demoBatches(): PublicBatch[] {
     ['TAM', '0418', 'Northern', 'B', 180],
   ] as const;
 
-  return samples.map(([prefix, sequence, region, grade, weight], index) => ({
-    code: `${prefix}-${sequence}-${computeCheck(prefix, sequence)}`,
-    region,
-    grade,
-    weight_kg: weight,
-    trust_level: index % 2 ? 'self_declared' : 'evidence_backed',
-    stage_records:
-      index % 2
-        ? []
-        : [
-            {
-              stage: 'packing',
-              media_type: 'photo',
-              captured_at: '2026-11-28T10:00:00Z',
-            },
-          ],
-    document_types: index === 0 ? ['demo_lab_report'] : [],
-  }));
+  return samples.map(([prefix, sequence, region, grade, weight], index) => {
+    const evidence = getDemoEvidence(`${prefix}-${sequence}`);
+    return {
+      code: `${prefix}-${sequence}-${computeCheck(prefix, sequence)}`,
+      region,
+      grade,
+      weight_kg: weight,
+      trust_level: evidence.length ? 'evidence_backed' : 'self_declared',
+      stage_records: evidence,
+      document_types: index === 0 ? ['demo_lab_report'] : [],
+    };
+  });
 }
 
 const fields =

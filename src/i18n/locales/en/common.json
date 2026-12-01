@@ -114,6 +114,23 @@
     "loading": "Loading passport…",
     "missing": "No public passport was found for this code.",
     "processorRecord": "Evidence recorded by the processor on {{date}}",
+    "sampleRecord": "Sample entry for {{date}}",
+    "sampleImageLabel": "AI-generated illustration",
+    "sampleImages": {
+      "source": "Brown shea kernels sorted into a woven bowl",
+      "drying": "Shea kernels spread out on a drying mat",
+      "roasting": "Crushed shea kernels in a roasting pan with a wooden paddle",
+      "kneading": "Hands stirring shea paste in a wide basin",
+      "packing": "Ivory shea butter in white tubs on a workbench",
+      "packing-bulk": "Shea butter in a bulk tub beside a weighing scale"
+    },
+    "sampleNotes": {
+      "source": "The cooperative received and sorted kernels from its regional collection area.",
+      "drying": "Kernels were spread in a thin layer on mats and turned during drying.",
+      "roasting": "Crushed kernels were stirred during roasting before milling.",
+      "kneading": "The milled paste was kneaded, then the separated fat was heated and strained.",
+      "packing": "The finished butter was divided into {{containers}} containers at a total net weight of {{weight}} kg."
+    },
     "documentNote": "The producer lists these document types. The documents themselves are not available on this page.",
     "demoLabReport": "Laboratory report (sample)",
     "enquiryUnavailable": "Online enquiries are currently unavailable for this batch.",
