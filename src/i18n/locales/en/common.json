@@ -122,14 +122,7 @@
       "roasting": "Crushed shea kernels in a roasting pan with a wooden paddle",
       "kneading": "Hands stirring shea paste in a wide basin",
       "packing": "Ivory shea butter in white tubs on a workbench",
-      "packing-bulk": "Shea butter in a bulk tub beside a weighing scale"
-    },
-    "sampleNotes": {
-      "source": "The cooperative received and sorted kernels from its regional collection area.",
-      "drying": "Kernels were spread in a thin layer on mats and turned during drying.",
-      "roasting": "Crushed kernels were stirred during roasting before milling.",
-      "kneading": "The milled paste was kneaded, then the separated fat was heated and strained.",
-      "packing": "The finished butter was divided into {{containers}} containers at a total net weight of {{weight}} kg."
+      "workspace": "Illustrated shea butter packing workspace"
     },
     "documentNote": "The producer lists these document types. The documents themselves are not available on this page.",
     "demoLabReport": "Laboratory report (sample)",
@@ -137,7 +130,39 @@
     "demoEnquiry": "Preview a sample request with this demo batch.",
     "requestWeight": "Requested weight (kg)",
     "previewEnquiry": "Preview sample request",
-    "demoReceipt": "Sample request prepared for {{code}}. This is a demo and no message was sent."
+    "demoReceipt": "Sample request prepared for {{code}}. This is a demo and no message was sent.",
+    "sampleBatch": "Sample batch",
+    "processTitle": "From kernels to packed butter",
+    "exploreProcess": "Explore the process",
+    "cooperativeIntro": "Follow this illustrative batch from sourcing and drying to the finished butter.",
+    "cooperativeNames": {
+      "northern": "Savannah Kernel Collective",
+      "upperWest": "West Ridge Shea Cooperative",
+      "northEast": "East Grove Shea Collective"
+    },
+    "processNotes": {
+      "northern": {
+        "source": "Kernels from two member groups were sorted together before drying. The sample log records the collection region and receipt date.",
+        "drying": "Kernels were spread on raised woven racks for three days and turned morning and afternoon. The recorder logged the drying period before milling.",
+        "roasting": "Crushed kernels were roasted in small pan loads and stirred continuously for an even roast.",
+        "kneading": "The milled paste was kneaded with water. The separated fat was heated and passed through a fine strainer.",
+        "packing": "The finished butter was weighed into {{containers}} tubs for {{weight}} kg net. Each tub carries the same batch code."
+      },
+      "upperWest": {
+        "source": "The cooperative logged two lots of purchased kernels from within the Upper West Region and sorted them before combining them.",
+        "drying": "Kernels dried on woven trays for three days. Trays were moved under cover at dusk and checked again before roasting.",
+        "roasting": "The team roasted crushed kernels in separate pan loads and cooled each load on a clean tray before milling.",
+        "kneading": "Processors kneaded small basins of paste separately before pooling the strained butter for packing.",
+        "packing": "The batch was packed into {{containers}} tubs for {{weight}} kg net. Tubs were weighed individually before sealing."
+      },
+      "northEast": {
+        "source": "Members brought small bags to the collection point. The recorder logged them as a single processing lot after sorting.",
+        "drying": "Kernels were spread thinly on drying mats for three days and raked across the surface to expose the lower layer.",
+        "roasting": "Crushed kernels were stirred over moderate heat in small portions before grinding.",
+        "kneading": "The cooperative let the butter settle after heating and poured it through a strainer before cooling.",
+        "packing": "The recorder logged {{containers}} containers and {{weight}} kg net. A quality grade has yet to be assigned."
+      }
+    }
   },
   "status": {
     "online": "Online",
