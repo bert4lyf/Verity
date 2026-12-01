@@ -194,5 +194,71 @@
     "english": "English",
     "selected": "Selected language",
     "specialCharacters": "Special characters"
+  },
+  "escrow": {
+    "demo": "Phase 2 · simulated escrow",
+    "title": "Protected payment",
+    "intro": "Try the payment journey with a sample agreement. No money is collected or moved.",
+    "quote": "Sample accepted quote",
+    "unitPrice": "{{amount}} per kg",
+    "buyerTotal": "Buyer pays",
+    "platformFee": "Platform fee (2%, deducted from seller proceeds)",
+    "sellerPayout": "Seller receives on release",
+    "terms": "Demo terms allow three days to inspect after delivery. An open dispute pauses payout for review. Funds release only after acceptance or an approved review.",
+    "progress": "Escrow steps",
+    "steps": {
+      "agreement": "Agreement",
+      "deposit": "Deposit",
+      "shipment": "Shipment",
+      "review": "Inspection",
+      "settlement": "Settlement"
+    },
+    "method": "Payment method",
+    "mobileMoney": "Mobile money",
+    "bankTransfer": "Bank transfer",
+    "reason": "Describe the delivery issue",
+    "simulationControls": "Demo controls · simulate provider, shipping or review events",
+    "confirmRelease": "Accept the delivery and request payout to the cooperative? This ends the inspection period.",
+    "restart": "Restart demo",
+    "demoLink": "Try protected payment",
+    "inspectionDeadline": "Inspection closes {{date}} (Ghana time).",
+    "inspectionExpired": "The inspection window has closed. The deposit remains held pending acceptance or manual follow-up.",
+    "status": {
+      "quote": "Ready for deposit",
+      "funding": "Awaiting deposit confirmation",
+      "held": "Deposit held",
+      "shipped": "Shipment recorded",
+      "inspection": "Delivery recorded · inspection open",
+      "disputed": "Dispute open · payout paused",
+      "release_pending": "Payout requested",
+      "released": "Payout confirmed",
+      "refund_pending": "Refund requested",
+      "refunded": "Refund confirmed"
+    },
+    "details": {
+      "quote": "The buyer and cooperative have agreed to the sample quantity and price.",
+      "funding": "Wait for the simulated provider to confirm the deposit before the cooperative ships.",
+      "held": "The simulated provider confirmed the deposit. The cooperative can now ship.",
+      "shipped": "The shipment has been logged. Funds remain held until delivery is reviewed.",
+      "inspection": "Check the quantity and batch code against the agreement. Accept delivery or report an issue during the three-day inspection window.",
+      "disputed": "The demo reviewer compares the agreement, passport and delivery evidence before deciding the outcome.",
+      "release_pending": "The release is authorised and awaits payout confirmation.",
+      "released": "The simulated provider confirmed settlement to the cooperative. The fee is deducted from proceeds.",
+      "refund_pending": "The refund is authorised and awaits provider confirmation.",
+      "refunded": "The simulated provider confirmed a full refund to the buyer. No platform fee is charged."
+    },
+    "actions": {
+      "start_payment": "Start simulated deposit",
+      "payment_confirmed": "Confirm demo deposit",
+      "payment_failed": "Simulate deposit failure",
+      "shipment_recorded": "Record demo shipment",
+      "delivery_recorded": "Record demo delivery",
+      "accept_delivery": "Accept delivery and request payout",
+      "raise_dispute": "Report a delivery issue",
+      "review_approves_refund": "Simulate review approving refund",
+      "review_approves_release": "Simulate review approving payout",
+      "payout_confirmed": "Confirm demo payout",
+      "refund_confirmed": "Confirm demo refund"
+    }
   }
 }
