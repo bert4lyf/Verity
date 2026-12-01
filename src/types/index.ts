@@ -5,9 +5,39 @@ export type SyncStatus = 'pending' | 'syncing' | 'synced' | 'failed';
 export type BatchStatus = 'in_progress' | 'packed';
 
 export type StageName =
-  'collection' | 'cracking' | 'roasting' | 'grinding' | 'kneading' | 'packing';
+  | 'source'
+  | 'drying'
+  | 'roasting'
+  | 'kneading_boiling'
+  | 'packing'
+  | 'collection'
+  | 'cracking'
+  | 'grinding'
+  | 'kneading';
 
-export type MediaType = 'photo' | 'audio';
+export type MediaType = 'photo' | 'video' | 'audio';
+
+export type ContainerType = 'bucket' | 'sack' | 'tub';
+
+export type Grade = 'A' | 'B' | 'C' | 'unsure';
+
+export type SkipReason =
+  'not_available' | 'not_applicable' | 'unsafe' | 'other';
+
+export type StageData = Record<string, string | number | null>;
+
+export interface CooperativeProfile {
+  id: string;
+  name: string;
+  region: string;
+  prefix: string;
+  createdAt: string;
+}
+
+export interface CodeCounter {
+  cooperativeId: string;
+  nextNumber: number;
+}
 
 export interface Cooperative {
   id: string;
@@ -24,7 +54,8 @@ export interface Batch {
   status: BatchStatus;
   netWeightKg: number;
   containerCount: number;
-  grade: string;
+  containerType?: ContainerType;
+  grade: Grade;
   region: string;
   memberCount: number;
   trustLevel: TrustLevel;
@@ -36,13 +67,16 @@ export interface StageRecord {
   id: string;
   batchId: string;
   stage: StageName;
-  mediaType: MediaType;
-  localMediaId: string;
-  sha256: string;
+  mediaType: MediaType | 'none';
+  localMediaId: string | null;
+  sha256: string | null;
   capturedAt: string;
   lat: number | null;
   lng: number | null;
   note: string;
+  data: StageData;
+  skipped: boolean;
+  skipReason?: SkipReason;
 }
 
 export interface Document {
@@ -68,8 +102,10 @@ export interface Enquiry {
 export interface MediaBlob {
   id: string;
   batchId: string;
+  stageRecordId: string;
   blob: Blob;
   mediaType: MediaType;
+  sha256: string;
   createdAt: string;
 }
 

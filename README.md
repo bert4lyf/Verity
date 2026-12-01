@@ -1,6 +1,6 @@
 # Shea Batch Passport
 
-Phase 0 foundation for an offline-first, mobile-first shea batch passport prototype.
+Offline-first, mobile-first foundation and processor capture core for a shea batch passport prototype.
 
 ## Requirements
 
@@ -27,7 +27,7 @@ pnpm typecheck
 pnpm test
 ```
 
-The production build includes an installable PWA manifest and precaches the app shell and static assets for offline startup after the first successful load.
+The production build includes an installable PWA manifest and precaches the app shell and static assets for offline startup after the first successful load. Processor profiles, batches, evidence photos, and Batch Codes are stored on-device in Dexie. No sync or Supabase requests are made by processor capture.
 
 ## Environment variables
 
@@ -38,6 +38,10 @@ The production build includes an installable PWA manifest and precaches the app 
 
 Never put a Supabase service-role key or other secret in a `VITE_` variable.
 
-## Phase 0 boundaries
+## Scope
 
-This foundation includes route placeholders, locale switching, shared accessible components, local schema, domain types, a PWA shell, and a privacy-focused Supabase schema. Batch capture, sync behavior, marketplace features, SMS, and payments are intentionally not implemented.
+The current processor core supports a local cooperative profile, resumable five-stage batch capture, compressed and hashed photo/video evidence, offline Batch Codes, packing, and a local detail view. `fake-indexeddb` is a development-only dependency used to test Dexie persistence and schema upgrades without a browser or network.
+
+Batch Code checksum details: prefix letters map to values 6–31 (`A`–`Z`), digits map to 0–9, and check characters index into the alphabet in `src/lib/code.ts`. For character values `v_i` (prefix followed by number, with `i` starting at 1), the first character is `(13 + sum(i * v_i)) mod 32` and the second is `sum((2 * i + 1) * v_i) mod 32`. This makes the documented example `TAM-0417-K9` valid.
+
+Synchronization, Supabase calls, audio prompts, marketplace features, SMS, and payments are intentionally not implemented.
