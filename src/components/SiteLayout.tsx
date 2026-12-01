@@ -15,7 +15,7 @@ export function SiteLayout({ children }: SiteLayoutProps) {
       <header className="border-b border-earth-200 bg-white">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6">
           <Link className="text-lg font-bold text-earth-900" to="/">
-            {t('app.name')}
+            {t('common:app.name')}
           </Link>
           <LanguageSwitcher />
         </div>

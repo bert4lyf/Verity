@@ -1,0 +1,22 @@
+{
+  "notFound": "This page could not be found.",
+  "devI18nLoadFailed": "Could not load translation review data.",
+  "capture": {
+    "takePhoto": "Take a photo",
+    "addVideo": "Add a short video",
+    "usePhoto": "Use this photo",
+    "useVideo": "Use this video",
+    "retake": "Retake",
+    "photoPreview": "Photo preview",
+    "videoPreview": "Video preview",
+    "processing": "Preparing evidence on this device...",
+    "cancelled": "Camera was closed. You can try again when ready.",
+    "failed": "This file could not be prepared. Please try another photo or video.",
+    "video_too_large": "This video is larger than 15 MB. Choose a smaller video.",
+    "video_too_long": "This video is longer than 20 seconds. Choose a shorter video.",
+    "storageFull": "Device storage is full. Free up space and try again.",
+    "image_processing": "This photo could not be prepared. Please take it again.",
+    "video_processing": "This video could not be read. Please choose another one.",
+    "invalid_media": "Choose a photo or video of the requested type."
+  }
+}

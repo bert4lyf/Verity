@@ -1,0 +1,12 @@
+{
+  "languageTitle": "Choose your language",
+  "languageDescription": "You can change this later.",
+  "continueLanguage": "Continue",
+  "title": "Set up your cooperative",
+  "description": "This information stays on this device.",
+  "cooperativeName": "Cooperative name",
+  "region": "Region",
+  "prefix": "Three-letter Batch Code prefix",
+  "saveProfile": "Save cooperative",
+  "profileError": "Could not save your cooperative on this device. Please try again."
+}

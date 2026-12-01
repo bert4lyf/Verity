@@ -1,3 +1,5 @@
+import type { LocaleCode } from '../i18n/locales';
+
 export type TrustLevel = 'self_declared' | 'evidence_backed' | 'verified';
 
 export type SyncStatus = 'pending' | 'syncing' | 'synced' | 'failed';
@@ -32,6 +34,12 @@ export interface CooperativeProfile {
   region: string;
   prefix: string;
   createdAt: string;
+  language?: LocaleCode;
+}
+
+export interface LanguagePreference {
+  id: 'language-preference';
+  language: LocaleCode;
 }
 
 export interface CodeCounter {

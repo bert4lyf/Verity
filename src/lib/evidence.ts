@@ -21,6 +21,10 @@ export interface SaveEvidenceInput {
   onLocationUnavailable?: () => void;
 }
 
+export function normalizeUserText(value: string): string {
+  return value.normalize('NFC');
+}
+
 function createId(): string {
   return crypto.randomUUID();
 }
@@ -170,6 +174,12 @@ export async function saveStageEvidence({
   note = '',
   onLocationUnavailable,
 }: SaveEvidenceInput): Promise<StageRecord[]> {
+  const normalizedData = Object.fromEntries(
+    Object.entries(data).map(([key, value]) => [
+      key,
+      typeof value === 'string' ? normalizeUserText(value) : value,
+    ]),
+  );
   const locationPromise = readLocation();
   const capturedAt = new Date().toISOString();
   const prepared = await Promise.all(
@@ -187,7 +197,7 @@ export async function saveStageEvidence({
         lat: null,
         lng: null,
         note,
-        data,
+        data: normalizedData,
         skipped: false,
       };
       return {
@@ -219,7 +229,7 @@ export async function saveStageEvidence({
             lat: null,
             lng: null,
             note,
-            data,
+            data: normalizedData,
             skipped: false,
           },
         ];

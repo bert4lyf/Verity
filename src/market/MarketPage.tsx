@@ -9,10 +9,10 @@ export function MarketPage() {
 
   return (
     <Card className="space-y-4">
-      <h1 className="text-3xl font-extrabold">{t('market.title')}</h1>
-      <p className="text-body-lg">{t('market.description')}</p>
+      <h1 className="text-3xl font-extrabold">{t('common:market.title')}</h1>
+      <p className="text-body-lg">{t('common:market.description')}</p>
       <Button onClick={() => navigate('/')} variant="secondary">
-        {t('navigation.home')}
+        {t('common:navigation.home')}
       </Button>
     </Card>
   );

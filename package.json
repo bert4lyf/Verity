@@ -11,9 +11,14 @@
     "lint": "eslint .",
     "typecheck": "tsc -b --pretty",
     "test": "vitest run",
+    "i18n:export": "node scripts/i18n.mjs export",
+    "i18n:import": "node scripts/i18n.mjs import",
+    "i18n:check": "node scripts/i18n.mjs check",
+    "i18n:promote": "node scripts/i18n.mjs promote",
     "format": "prettier --write \"**/*.{ts,tsx,js,json,css,html,md}\""
   },
   "dependencies": {
+    "@fontsource/noto-sans": "5.2.6",
     "@supabase/supabase-js": "^2.57.0",
     "dexie": "^4.2.0",
     "i18next": "^25.5.2",
@@ -24,7 +29,6 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.35.0",
-    "fake-indexeddb": "^6.2.5",
     "@types/node": "^24.3.1",
     "@types/react": "^19.1.12",
     "@types/react-dom": "^19.1.9",
@@ -33,6 +37,7 @@
     "eslint": "^9.35.0",
     "eslint-plugin-react-hooks": "^5.2.0",
     "eslint-plugin-react-refresh": "^0.4.20",
+    "fake-indexeddb": "^6.2.5",
     "globals": "^16.3.0",
     "postcss": "^8.5.6",
     "prettier": "^3.6.2",

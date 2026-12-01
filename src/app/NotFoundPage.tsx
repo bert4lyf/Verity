@@ -6,7 +6,7 @@ export function NotFoundPage() {
 
   return (
     <Card>
-      <p className="text-body-lg">{t('errors.notFound')}</p>
+      <p className="text-body-lg">{t('errors:notFound')}</p>
     </Card>
   );
 }

@@ -23,7 +23,7 @@ export function EvidencePicker({
   const videoInput = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    const handleCancel = () => setError(t('capture.cancelled'));
+    const handleCancel = () => setError(t('errors:capture.cancelled'));
     const photo = photoInput.current;
     const video = videoInput.current;
     photo?.addEventListener('cancel', handleCancel);
@@ -57,7 +57,7 @@ export function EvidencePicker({
   async function onFile(file: File | undefined, type: 'photo' | 'video') {
     setError('');
     if (!file) {
-      setError(t('capture.cancelled'));
+      setError(t('errors:capture.cancelled'));
       return;
     }
 
@@ -70,9 +70,9 @@ export function EvidencePicker({
     } catch (reason) {
       const key =
         reason instanceof Error
-          ? `capture.${reason.message}`
-          : 'capture.failed';
-      setError(t(key, { defaultValue: t('capture.failed') }));
+          ? `errors:capture.${reason.message}`
+          : 'errors:capture.failed';
+      setError(t(key, { defaultValue: t('errors:capture.failed') }));
     } finally {
       setProcessing(false);
     }
@@ -103,13 +103,13 @@ export function EvidencePicker({
         >
           {item.mediaType === 'photo' ? (
             <img
-              alt={t('capture.photoPreview')}
+              alt={t('errors:capture.photoPreview')}
               className="max-h-64 w-full rounded-lg object-contain"
               src={item.previewUrl}
             />
           ) : (
             <video
-              aria-label={t('capture.videoPreview')}
+              aria-label={t('errors:capture.videoPreview')}
               className="max-h-64 w-full rounded-lg"
               controls
               src={item.previewUrl}
@@ -120,7 +120,7 @@ export function EvidencePicker({
             onClick={() => removeEvidence(index)}
             variant="secondary"
           >
-            {t('capture.retake')}
+            {t('errors:capture.retake')}
           </Button>
         </div>
       ))}
@@ -129,13 +129,13 @@ export function EvidencePicker({
         <div className="space-y-3 rounded-xl border border-earth-200 bg-earth-50 p-3">
           {pending.mediaType === 'photo' ? (
             <img
-              alt={t('capture.photoPreview')}
+              alt={t('errors:capture.photoPreview')}
               className="max-h-64 w-full rounded-lg object-contain"
               src={pending.previewUrl}
             />
           ) : (
             <video
-              aria-label={t('capture.videoPreview')}
+              aria-label={t('errors:capture.videoPreview')}
               className="max-h-64 w-full rounded-lg"
               controls
               src={pending.previewUrl}
@@ -147,7 +147,7 @@ export function EvidencePicker({
               onClick={clearPending}
               variant="secondary"
             >
-              {t('capture.retake')}
+              {t('errors:capture.retake')}
             </Button>
             <Button
               className="w-full"
@@ -155,8 +155,8 @@ export function EvidencePicker({
               variant="secondary"
             >
               {pending.mediaType === 'photo'
-                ? t('capture.usePhoto')
-                : t('capture.useVideo')}
+                ? t('errors:capture.usePhoto')
+                : t('errors:capture.useVideo')}
             </Button>
           </div>
         </div>
@@ -165,7 +165,7 @@ export function EvidencePicker({
       {!pending && (
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="flex min-h-touch cursor-pointer items-center justify-center rounded-xl border-2 border-earth-700 bg-white px-5 py-3 text-center text-lg font-semibold text-earth-900">
-            <span>{t('capture.takePhoto')}</span>
+            <span>{t('errors:capture.takePhoto')}</span>
             <input
               accept="image/*"
               capture="environment"
@@ -181,7 +181,7 @@ export function EvidencePicker({
           </label>
           {allowVideo && (
             <label className="flex min-h-touch cursor-pointer items-center justify-center rounded-xl border-2 border-earth-700 bg-white px-5 py-3 text-center text-lg font-semibold text-earth-900">
-              <span>{t('capture.addVideo')}</span>
+              <span>{t('errors:capture.addVideo')}</span>
               <input
                 accept="video/*"
                 capture="environment"
@@ -201,7 +201,7 @@ export function EvidencePicker({
 
       {processing && (
         <p aria-live="polite" className="text-earth-700">
-          {t('capture.processing')}
+          {t('errors:capture.processing')}
         </p>
       )}
       {error && (

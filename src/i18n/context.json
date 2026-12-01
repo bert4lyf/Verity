@@ -1,0 +1,822 @@
+{
+  "common:app.name": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Shea Batch Passport"
+  },
+  "common:app.tagline": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "A story of care, from shea nut to shea butter."
+  },
+  "common:language.select": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Choose language"
+  },
+  "common:language.draft": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "draft"
+  },
+  "common:language.reviewed": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "reviewed"
+  },
+  "common:language.savedOffline": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Language saved for offline use."
+  },
+  "common:language.uncachedOffline": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "This language is not saved on this device yet. Connect to the internet and try again."
+  },
+  "common:language.saveError": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Could not save this language choice. Please try again."
+  },
+  "common:home.welcome": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Welcome"
+  },
+  "common:home.title": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Every batch has a story."
+  },
+  "common:home.description": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Keep your batch journey close, even when the internet is far away."
+  },
+  "common:home.processor": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "I am a processor"
+  },
+  "common:home.processorHint": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Record and care for a batch"
+  },
+  "common:home.buyer": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "I am a buyer"
+  },
+  "common:home.buyerHint": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Explore batch passports"
+  },
+  "common:processor.title": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Processor space"
+  },
+  "common:processor.description": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Your batch tools will live here."
+  },
+  "common:processor.offlineHelp": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Your work stays on this device when the internet is away."
+  },
+  "common:processor.newBatch": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "New batch"
+  },
+  "common:processor.myBatches": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "My batches"
+  },
+  "common:processor.noBatches": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "No batches yet. Start your first batch."
+  },
+  "common:processor.noCode": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "No code yet"
+  },
+  "common:processor.inProgress": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "In progress"
+  },
+  "common:processor.packed": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Packed"
+  },
+  "common:processor.batchError": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Could not save this batch. Check available device storage and try again."
+  },
+  "common:regions.choose": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Choose a region"
+  },
+  "common:regions.northern": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Northern"
+  },
+  "common:regions.upperEast": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Upper East"
+  },
+  "common:regions.upperWest": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Upper West"
+  },
+  "common:regions.savannah": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Savannah"
+  },
+  "common:regions.northEast": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "North East"
+  },
+  "common:market.title": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Buyer space"
+  },
+  "common:market.description": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Batch discovery will be available here in a later phase."
+  },
+  "common:passport.title": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Batch passport"
+  },
+  "common:passport.description": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "A batch journey will appear here when a passport is ready."
+  },
+  "common:passport.code": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Batch Code: {{code}}"
+  },
+  "common:passport.unknownCode": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "not provided"
+  },
+  "common:status.online": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Online"
+  },
+  "common:status.offline": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Offline"
+  },
+  "common:status.pending": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Waiting to sync"
+  },
+  "common:status.syncing": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Syncing"
+  },
+  "common:status.synced": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Synced"
+  },
+  "common:status.failed": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Sync needs attention"
+  },
+  "common:trust.selfDeclared": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Self-declared"
+  },
+  "common:trust.evidenceBacked": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Evidence-backed"
+  },
+  "common:trust.verified": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Verified"
+  },
+  "common:navigation.home": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Home"
+  },
+  "common:devI18n.title": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Translation coverage"
+  },
+  "common:devI18n.coverage": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Coverage"
+  },
+  "common:devI18n.language": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Language"
+  },
+  "common:devI18n.status": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Review status"
+  },
+  "common:devI18n.key": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Key"
+  },
+  "common:devI18n.namespace": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Namespace"
+  },
+  "common:devI18n.english": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "English"
+  },
+  "common:devI18n.selected": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Selected language"
+  },
+  "common:devI18n.specialCharacters": {
+    "where": "Shared app pages, labels, and navigation",
+    "reader": "Processor, buyer, or public passport visitor",
+    "meaning": "Special characters"
+  },
+  "setup:languageTitle": {
+    "where": "First-run language and cooperative setup",
+    "reader": "Processor setting up this device",
+    "meaning": "Choose your language"
+  },
+  "setup:languageDescription": {
+    "where": "First-run language and cooperative setup",
+    "reader": "Processor setting up this device",
+    "meaning": "You can change this later."
+  },
+  "setup:continueLanguage": {
+    "where": "First-run language and cooperative setup",
+    "reader": "Processor setting up this device",
+    "meaning": "Continue"
+  },
+  "setup:title": {
+    "where": "First-run language and cooperative setup",
+    "reader": "Processor setting up this device",
+    "meaning": "Set up your cooperative"
+  },
+  "setup:description": {
+    "where": "First-run language and cooperative setup",
+    "reader": "Processor setting up this device",
+    "meaning": "This information stays on this device."
+  },
+  "setup:cooperativeName": {
+    "where": "First-run language and cooperative setup",
+    "reader": "Processor setting up this device",
+    "meaning": "Cooperative name"
+  },
+  "setup:region": {
+    "where": "First-run language and cooperative setup",
+    "reader": "Processor setting up this device",
+    "meaning": "Region"
+  },
+  "setup:prefix": {
+    "where": "First-run language and cooperative setup",
+    "reader": "Processor setting up this device",
+    "meaning": "Three-letter Batch Code prefix"
+  },
+  "setup:saveProfile": {
+    "where": "First-run language and cooperative setup",
+    "reader": "Processor setting up this device",
+    "meaning": "Save cooperative"
+  },
+  "setup:profileError": {
+    "where": "First-run language and cooperative setup",
+    "reader": "Processor setting up this device",
+    "meaning": "Could not save your cooperative on this device. Please try again."
+  },
+  "wizard:title": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Batch journey"
+  },
+  "wizard:step": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Step {{current}} of {{total}}"
+  },
+  "wizard:source": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Source"
+  },
+  "wizard:drying": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Drying"
+  },
+  "wizard:roasting": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Roasting"
+  },
+  "wizard:kneading_boiling": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Kneading and boiling"
+  },
+  "wizard:packing": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Packing"
+  },
+  "wizard:sourceInstruction": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Tell us where the shea nuts came from and about how much was collected."
+  },
+  "wizard:dryingInstruction": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Record when drying started. Add the end date when drying is finished."
+  },
+  "wizard:roastingInstruction": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Record the roasting time and take a photo."
+  },
+  "wizard:kneading_boilingInstruction": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Take a photo while kneading and boiling the shea."
+  },
+  "wizard:packingInstruction": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Record the packed batch details and take a clear photo."
+  },
+  "wizard:sourceArea": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Area or village"
+  },
+  "wizard:quantity": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Approximate quantity"
+  },
+  "wizard:unit": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Unit"
+  },
+  "wizard:bags": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Bags"
+  },
+  "wizard:kilograms": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Kilograms"
+  },
+  "wizard:collectionDate": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Collection date"
+  },
+  "wizard:dryingStart": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Drying start date"
+  },
+  "wizard:dryingEnd": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Drying end date (optional)"
+  },
+  "wizard:roastingDuration": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Roasting time (minutes)"
+  },
+  "wizard:netWeight": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Net weight (kg)"
+  },
+  "wizard:containerCount": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Number of containers"
+  },
+  "wizard:containerType": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Container type"
+  },
+  "wizard:bucket": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Bucket"
+  },
+  "wizard:sack": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Sack"
+  },
+  "wizard:tub": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Tub"
+  },
+  "wizard:grade": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Grade"
+  },
+  "wizard:gradeA": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "A"
+  },
+  "wizard:gradeB": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "B"
+  },
+  "wizard:gradeC": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "C"
+  },
+  "wizard:gradeUnsure": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Not sure"
+  },
+  "wizard:memberCount": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Number of cooperative members"
+  },
+  "wizard:continue": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Save and continue"
+  },
+  "wizard:finish": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Save and pack batch"
+  },
+  "wizard:back": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Back"
+  },
+  "wizard:skip": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Skip this stage"
+  },
+  "wizard:skipReason": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Why skip this stage?"
+  },
+  "wizard:skipChoose": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Choose a reason"
+  },
+  "wizard:skipNotAvailable": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Information is not available"
+  },
+  "wizard:skipNotApplicable": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "This stage did not apply"
+  },
+  "wizard:skipUnsafe": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "It was not safe to record"
+  },
+  "wizard:skipOther": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Other reason"
+  },
+  "wizard:validation": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Please complete the required fields and add a photo."
+  },
+  "wizard:stageError": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Could not save this stage. Check device storage and try again."
+  },
+  "wizard:locationUnavailable": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Location was unavailable. Your batch was saved without it."
+  },
+  "wizard:codeTitle": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Give this batch a code"
+  },
+  "wizard:generateCode": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Generate a code for me"
+  },
+  "wizard:enterStickerCode": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Enter code from my sticker book"
+  },
+  "wizard:stickerCode": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Sticker code"
+  },
+  "wizard:useStickerCode": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Check and use this code"
+  },
+  "wizard:writeCode": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Write this code on every container."
+  },
+  "wizard:invalidCode": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "That code does not look right. Check the letters and numbers."
+  },
+  "wizard:duplicateCode": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "This code is already used on this device. Choose another code."
+  },
+  "wizard:codeLocked": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "This batch already has a code reserved."
+  },
+  "wizard:codeRequired": {
+    "where": "Processor batch-capture steps",
+    "reader": "Processor recording a batch",
+    "meaning": "Choose or enter a valid Batch Code before packing."
+  },
+  "batch:title": {
+    "where": "Processor batch detail and timeline",
+    "reader": "Processor reviewing a saved batch",
+    "meaning": "Batch details"
+  },
+  "batch:timeline": {
+    "where": "Processor batch detail and timeline",
+    "reader": "Processor reviewing a saved batch",
+    "meaning": "Batch journey"
+  },
+  "batch:facts": {
+    "where": "Processor batch detail and timeline",
+    "reader": "Processor reviewing a saved batch",
+    "meaning": "Batch facts"
+  },
+  "batch:integrityCheck": {
+    "where": "Processor batch detail and timeline",
+    "reader": "Processor reviewing a saved batch",
+    "meaning": "Check evidence integrity"
+  },
+  "batch:integrityPassed": {
+    "where": "Processor batch detail and timeline",
+    "reader": "Processor reviewing a saved batch",
+    "meaning": "All saved evidence passed the integrity check."
+  },
+  "batch:integrityFailed": {
+    "where": "Processor batch detail and timeline",
+    "reader": "Processor reviewing a saved batch",
+    "meaning": "Evidence is missing or has changed."
+  },
+  "batch:noEvidence": {
+    "where": "Processor batch detail and timeline",
+    "reader": "Processor reviewing a saved batch",
+    "meaning": "No photo was saved for this stage."
+  },
+  "batch:goToBatches": {
+    "where": "Processor batch detail and timeline",
+    "reader": "Processor reviewing a saved batch",
+    "meaning": "Back to my batches"
+  },
+  "batch:sourceArea": {
+    "where": "Processor batch detail and timeline",
+    "reader": "Processor reviewing a saved batch",
+    "meaning": "Area or village"
+  },
+  "batch:quantity": {
+    "where": "Processor batch detail and timeline",
+    "reader": "Processor reviewing a saved batch",
+    "meaning": "Collected quantity"
+  },
+  "batch:collectionDate": {
+    "where": "Processor batch detail and timeline",
+    "reader": "Processor reviewing a saved batch",
+    "meaning": "Collection date"
+  },
+  "batch:dryingStart": {
+    "where": "Processor batch detail and timeline",
+    "reader": "Processor reviewing a saved batch",
+    "meaning": "Drying started"
+  },
+  "batch:dryingEnd": {
+    "where": "Processor batch detail and timeline",
+    "reader": "Processor reviewing a saved batch",
+    "meaning": "Drying ended"
+  },
+  "batch:roastingDuration": {
+    "where": "Processor batch detail and timeline",
+    "reader": "Processor reviewing a saved batch",
+    "meaning": "Roasting time"
+  },
+  "batch:netWeight": {
+    "where": "Processor batch detail and timeline",
+    "reader": "Processor reviewing a saved batch",
+    "meaning": "Net weight"
+  },
+  "batch:containerCount": {
+    "where": "Processor batch detail and timeline",
+    "reader": "Processor reviewing a saved batch",
+    "meaning": "Containers"
+  },
+  "batch:containerType": {
+    "where": "Processor batch detail and timeline",
+    "reader": "Processor reviewing a saved batch",
+    "meaning": "Container type"
+  },
+  "batch:grade": {
+    "where": "Processor batch detail and timeline",
+    "reader": "Processor reviewing a saved batch",
+    "meaning": "Grade"
+  },
+  "batch:memberCount": {
+    "where": "Processor batch detail and timeline",
+    "reader": "Processor reviewing a saved batch",
+    "meaning": "Cooperative members"
+  },
+  "batch:skipped": {
+    "where": "Processor batch detail and timeline",
+    "reader": "Processor reviewing a saved batch",
+    "meaning": "Stage skipped"
+  },
+  "batch:skipReason": {
+    "where": "Processor batch detail and timeline",
+    "reader": "Processor reviewing a saved batch",
+    "meaning": "Reason"
+  },
+  "errors:notFound": {
+    "where": "App errors and evidence capture",
+    "reader": "Processor using the app",
+    "meaning": "This page could not be found."
+  },
+  "errors:devI18nLoadFailed": {
+    "where": "App errors and evidence capture",
+    "reader": "Processor using the app",
+    "meaning": "Could not load translation review data."
+  },
+  "errors:capture.takePhoto": {
+    "where": "App errors and evidence capture",
+    "reader": "Processor using the app",
+    "meaning": "Take a photo"
+  },
+  "errors:capture.addVideo": {
+    "where": "App errors and evidence capture",
+    "reader": "Processor using the app",
+    "meaning": "Add a short video"
+  },
+  "errors:capture.usePhoto": {
+    "where": "App errors and evidence capture",
+    "reader": "Processor using the app",
+    "meaning": "Use this photo"
+  },
+  "errors:capture.useVideo": {
+    "where": "App errors and evidence capture",
+    "reader": "Processor using the app",
+    "meaning": "Use this video"
+  },
+  "errors:capture.retake": {
+    "where": "App errors and evidence capture",
+    "reader": "Processor using the app",
+    "meaning": "Retake"
+  },
+  "errors:capture.photoPreview": {
+    "where": "App errors and evidence capture",
+    "reader": "Processor using the app",
+    "meaning": "Photo preview"
+  },
+  "errors:capture.videoPreview": {
+    "where": "App errors and evidence capture",
+    "reader": "Processor using the app",
+    "meaning": "Video preview"
+  },
+  "errors:capture.processing": {
+    "where": "App errors and evidence capture",
+    "reader": "Processor using the app",
+    "meaning": "Preparing evidence on this device..."
+  },
+  "errors:capture.cancelled": {
+    "where": "App errors and evidence capture",
+    "reader": "Processor using the app",
+    "meaning": "Camera was closed. You can try again when ready."
+  },
+  "errors:capture.failed": {
+    "where": "App errors and evidence capture",
+    "reader": "Processor using the app",
+    "meaning": "This file could not be prepared. Please try another photo or video."
+  },
+  "errors:capture.video_too_large": {
+    "where": "App errors and evidence capture",
+    "reader": "Processor using the app",
+    "meaning": "This video is larger than 15 MB. Choose a smaller video."
+  },
+  "errors:capture.video_too_long": {
+    "where": "App errors and evidence capture",
+    "reader": "Processor using the app",
+    "meaning": "This video is longer than 20 seconds. Choose a shorter video."
+  },
+  "errors:capture.storageFull": {
+    "where": "App errors and evidence capture",
+    "reader": "Processor using the app",
+    "meaning": "Device storage is full. Free up space and try again."
+  },
+  "errors:capture.image_processing": {
+    "where": "App errors and evidence capture",
+    "reader": "Processor using the app",
+    "meaning": "This photo could not be prepared. Please take it again."
+  },
+  "errors:capture.video_processing": {
+    "where": "App errors and evidence capture",
+    "reader": "Processor using the app",
+    "meaning": "This video could not be read. Please choose another one."
+  },
+  "errors:capture.invalid_media": {
+    "where": "App errors and evidence capture",
+    "reader": "Processor using the app",
+    "meaning": "Choose a photo or video of the requested type."
+  },
+  "sms:enquiryReceived": {
+    "where": "SMS enquiry and response templates",
+    "reader": "Processor or buyer receiving a text message",
+    "meaning": "A buyer wants {{quantity}} kg of grade {{grade}} shea butter. Reply 1 for yes, 2 for no, or 3 for a call."
+  },
+  "sms:enquiryAccepted": {
+    "where": "SMS enquiry and response templates",
+    "reader": "Processor or buyer receiving a text message",
+    "meaning": "Your enquiry was accepted. The processor will follow up with you."
+  },
+  "sms:enquiryDeclined": {
+    "where": "SMS enquiry and response templates",
+    "reader": "Processor or buyer receiving a text message",
+    "meaning": "Your enquiry was declined. Thank you for your interest."
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Batch details",
+  "timeline": "Batch journey",
+  "facts": "Batch facts",
+  "integrityCheck": "Check evidence integrity",
+  "integrityPassed": "All saved evidence passed the integrity check.",
+  "integrityFailed": "Evidence is missing or has changed.",
+  "noEvidence": "No photo was saved for this stage.",
+  "goToBatches": "Back to my batches",
+  "sourceArea": "Area or village",
+  "quantity": "Collected quantity",
+  "collectionDate": "Collection date",
+  "dryingStart": "Drying started",
+  "dryingEnd": "Drying ended",
+  "roastingDuration": "Roasting time",
+  "netWeight": "Net weight",
+  "containerCount": "Containers",
+  "containerType": "Container type",
+  "grade": "Grade",
+  "memberCount": "Cooperative members",
+  "skipped": "Stage skipped",
+  "skipReason": "Reason"
+}

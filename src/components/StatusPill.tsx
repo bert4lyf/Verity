@@ -8,12 +8,12 @@ interface StatusPillProps {
 }
 
 const statusLabels: Record<StatusPillStatus, string> = {
-  online: 'status.online',
-  offline: 'status.offline',
-  pending: 'status.pending',
-  syncing: 'status.syncing',
-  synced: 'status.synced',
-  failed: 'status.failed',
+  online: 'common:status.online',
+  offline: 'common:status.offline',
+  pending: 'common:status.pending',
+  syncing: 'common:status.syncing',
+  synced: 'common:status.synced',
+  failed: 'common:status.failed',
 };
 
 const statusColors: Record<StatusPillStatus, string> = {

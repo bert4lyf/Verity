@@ -16,7 +16,7 @@ import {
   STAGE_ORDER,
 } from '../lib/batches';
 import { generateNextCode } from '../lib/code';
-import { db } from '../lib/db';
+import { db, getCooperativeProfile } from '../lib/db';
 import type { PreparedEvidence } from '../lib/evidence';
 import type {
   Batch,
@@ -40,10 +40,10 @@ const stageIcons: Record<StageName, string> = {
 };
 
 const skipReasons: Array<[SkipReason, string]> = [
-  ['not_available', 'wizard.skipNotAvailable'],
-  ['not_applicable', 'wizard.skipNotApplicable'],
-  ['unsafe', 'wizard.skipUnsafe'],
-  ['other', 'wizard.skipOther'],
+  ['not_available', 'wizard:skipNotAvailable'],
+  ['not_applicable', 'wizard:skipNotApplicable'],
+  ['unsafe', 'wizard:skipUnsafe'],
+  ['other', 'wizard:skipOther'],
 ];
 
 function isSkipReason(value: string): value is SkipReason {
@@ -105,18 +105,18 @@ function stageIsValid(stage: StageName, data: StageData): boolean {
 
 function getErrorMessage(error: unknown, t: (key: string) => string): string {
   if (error instanceof DOMException && error.name === 'QuotaExceededError') {
-    return t('capture.storageFull');
+    return t('errors:capture.storageFull');
   }
   if (error instanceof Error && error.message === 'duplicate_code') {
-    return t('wizard.duplicateCode');
+    return t('wizard:duplicateCode');
   }
   if (
     error instanceof Error &&
     (error.message === 'invalid_checksum' || error.message === 'invalid_format')
   ) {
-    return t('wizard.invalidCode');
+    return t('wizard:invalidCode');
   }
-  return t('wizard.stageError');
+  return t('wizard:stageError');
 }
 
 export function BatchWizardPage() {
@@ -153,7 +153,7 @@ export function BatchWizardPage() {
       try {
         const [loadedBatch, loadedProfile] = await Promise.all([
           getBatchOrThrow(id ?? ''),
-          db.cooperativeProfile.get('local'),
+          getCooperativeProfile(),
         ]);
         if (!loadedProfile) {
           navigate('/app', { replace: true });
@@ -235,24 +235,27 @@ export function BatchWizardPage() {
   );
 
   function update(key: string, value: string | number | null) {
-    setData((current) => ({ ...current, [key]: value }));
+    setData((current) => ({
+      ...current,
+      [key]: typeof value === 'string' ? value.normalize('NFC') : value,
+    }));
   }
 
   async function completeStage() {
     setError('');
     if (!stageIsValid(currentStage, data)) {
-      setError(t('wizard.validation'));
+      setError(t('wizard:validation'));
       return;
     }
     if (
       expectsPhoto &&
       !stageEvidence.some((item) => item.mediaType === 'photo')
     ) {
-      setError(t('wizard.validation'));
+      setError(t('wizard:validation'));
       return;
     }
     if (isPacking && !batch?.code) {
-      setError(t('wizard.codeRequired'));
+      setError(t('wizard:codeRequired'));
       return;
     }
 
@@ -307,7 +310,7 @@ export function BatchWizardPage() {
       );
       setBatch({ ...batch, code });
     } catch {
-      setError(t('wizard.stageError'));
+      setError(t('wizard:stageError'));
     }
   }
 
@@ -330,7 +333,7 @@ export function BatchWizardPage() {
   }
 
   if (!loaded || !batch) {
-    return <p aria-live="polite">{t('wizard.title')}</p>;
+    return <p aria-live="polite">{t('wizard:title')}</p>;
   }
 
   return (
@@ -339,13 +342,13 @@ export function BatchWizardPage() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="text-sm font-bold uppercase tracking-wide text-earth-700">
-              {t('wizard.step', {
+              {t('wizard:step', {
                 current: currentIndex + 1,
                 total: STAGE_ORDER.length,
               })}
             </p>
             <h1 className="text-3xl font-extrabold">
-              {t(`wizard.${currentStage}`)}
+              {t(`wizard:${currentStage}`)}
             </h1>
           </div>
           <span aria-hidden="true" className="text-5xl">
@@ -353,7 +356,7 @@ export function BatchWizardPage() {
           </span>
         </div>
 
-        <ol aria-label={t('wizard.title')} className="grid grid-cols-5 gap-2">
+        <ol aria-label={t('wizard:title')} className="grid grid-cols-5 gap-2">
           {STAGE_ORDER.map((stage, index) => {
             const isAvailable =
               index === currentIndex ||
@@ -362,7 +365,7 @@ export function BatchWizardPage() {
               <li key={stage}>
                 <button
                   aria-current={index === currentIndex ? 'step' : undefined}
-                  aria-label={t('wizard.step', {
+                  aria-label={t('wizard:step', {
                     current: index + 1,
                     total: STAGE_ORDER.length,
                   })}
@@ -382,11 +385,11 @@ export function BatchWizardPage() {
           })}
         </ol>
 
-        <p className="text-body-lg">{t(`wizard.${currentStage}Instruction`)}</p>
+        <p className="text-body-lg">{t(`wizard:${currentStage}Instruction`)}</p>
 
         {storedStageRecord?.skipped && (
           <p className="rounded-lg bg-amber-50 p-3 text-amber-950">
-            {t('batchDetail.skipped')}
+            {t('batch:skipped')}
           </p>
         )}
 
@@ -394,7 +397,7 @@ export function BatchWizardPage() {
           {currentStage === 'source' && (
             <>
               <label className="block space-y-2 text-lg font-semibold">
-                <span>{t('wizard.sourceArea')}</span>
+                <span>{t('wizard:sourceArea')}</span>
                 <input
                   className="min-h-touch w-full rounded-xl border-2 border-earth-300 px-4"
                   onChange={(event) =>
@@ -406,7 +409,7 @@ export function BatchWizardPage() {
               </label>
               <div className="grid gap-3 sm:grid-cols-2">
                 <label className="block space-y-2 text-lg font-semibold">
-                  <span>{t('wizard.quantity')}</span>
+                  <span>{t('wizard:quantity')}</span>
                   <input
                     className="min-h-touch w-full rounded-xl border-2 border-earth-300 px-4"
                     min="0.1"
@@ -420,7 +423,7 @@ export function BatchWizardPage() {
                   />
                 </label>
                 <label className="block space-y-2 text-lg font-semibold">
-                  <span>{t('wizard.unit')}</span>
+                  <span>{t('wizard:unit')}</span>
                   <select
                     className="min-h-touch w-full rounded-xl border-2 border-earth-300 bg-white px-4"
                     onChange={(event) =>
@@ -428,13 +431,13 @@ export function BatchWizardPage() {
                     }
                     value={value(data, 'unit') || 'bags'}
                   >
-                    <option value="bags">{t('wizard.bags')}</option>
-                    <option value="kg">{t('wizard.kilograms')}</option>
+                    <option value="bags">{t('wizard:bags')}</option>
+                    <option value="kg">{t('wizard:kilograms')}</option>
                   </select>
                 </label>
               </div>
               <label className="block space-y-2 text-lg font-semibold">
-                <span>{t('wizard.collectionDate')}</span>
+                <span>{t('wizard:collectionDate')}</span>
                 <input
                   className="min-h-touch w-full rounded-xl border-2 border-earth-300 px-4"
                   onChange={(event) =>
@@ -451,7 +454,7 @@ export function BatchWizardPage() {
           {currentStage === 'drying' && (
             <div className="grid gap-3 sm:grid-cols-2">
               <label className="block space-y-2 text-lg font-semibold">
-                <span>{t('wizard.dryingStart')}</span>
+                <span>{t('wizard:dryingStart')}</span>
                 <input
                   className="min-h-touch w-full rounded-xl border-2 border-earth-300 px-4"
                   onChange={(event) =>
@@ -463,7 +466,7 @@ export function BatchWizardPage() {
                 />
               </label>
               <label className="block space-y-2 text-lg font-semibold">
-                <span>{t('wizard.dryingEnd')}</span>
+                <span>{t('wizard:dryingEnd')}</span>
                 <input
                   className="min-h-touch w-full rounded-xl border-2 border-earth-300 px-4"
                   onChange={(event) =>
@@ -478,7 +481,7 @@ export function BatchWizardPage() {
 
           {currentStage === 'roasting' && (
             <label className="block space-y-2 text-lg font-semibold">
-              <span>{t('wizard.roastingDuration')}</span>
+              <span>{t('wizard:roastingDuration')}</span>
               <input
                 className="min-h-touch w-full rounded-xl border-2 border-earth-300 px-4"
                 min="1"
@@ -498,7 +501,7 @@ export function BatchWizardPage() {
           {isPacking && (
             <div className="space-y-4">
               <label className="block space-y-2 text-lg font-semibold">
-                <span>{t('wizard.netWeight')}</span>
+                <span>{t('wizard:netWeight')}</span>
                 <input
                   className="min-h-touch w-full rounded-xl border-2 border-earth-300 px-4"
                   min="0.01"
@@ -516,7 +519,7 @@ export function BatchWizardPage() {
               </label>
               <div className="grid gap-3 sm:grid-cols-2">
                 <label className="block space-y-2 text-lg font-semibold">
-                  <span>{t('wizard.containerCount')}</span>
+                  <span>{t('wizard:containerCount')}</span>
                   <input
                     className="min-h-touch w-full rounded-xl border-2 border-earth-300 px-4"
                     min="1"
@@ -532,7 +535,7 @@ export function BatchWizardPage() {
                   />
                 </label>
                 <label className="block space-y-2 text-lg font-semibold">
-                  <span>{t('wizard.containerType')}</span>
+                  <span>{t('wizard:containerType')}</span>
                   <select
                     className="min-h-touch w-full rounded-xl border-2 border-earth-300 bg-white px-4"
                     onChange={(event) =>
@@ -541,16 +544,16 @@ export function BatchWizardPage() {
                     required
                     value={value(data, 'containerType')}
                   >
-                    <option value="">{t('regions.choose')}</option>
-                    <option value="bucket">{t('wizard.bucket')}</option>
-                    <option value="sack">{t('wizard.sack')}</option>
-                    <option value="tub">{t('wizard.tub')}</option>
+                    <option value="">{t('common:regions.choose')}</option>
+                    <option value="bucket">{t('wizard:bucket')}</option>
+                    <option value="sack">{t('wizard:sack')}</option>
+                    <option value="tub">{t('wizard:tub')}</option>
                   </select>
                 </label>
               </div>
               <div className="grid gap-3 sm:grid-cols-2">
                 <label className="block space-y-2 text-lg font-semibold">
-                  <span>{t('wizard.grade')}</span>
+                  <span>{t('wizard:grade')}</span>
                   <select
                     className="min-h-touch w-full rounded-xl border-2 border-earth-300 bg-white px-4"
                     onChange={(event) =>
@@ -559,14 +562,14 @@ export function BatchWizardPage() {
                     required
                     value={value(data, 'grade') || 'unsure'}
                   >
-                    <option value="A">{t('wizard.gradeA')}</option>
-                    <option value="B">{t('wizard.gradeB')}</option>
-                    <option value="C">{t('wizard.gradeC')}</option>
-                    <option value="unsure">{t('wizard.gradeUnsure')}</option>
+                    <option value="A">{t('wizard:gradeA')}</option>
+                    <option value="B">{t('wizard:gradeB')}</option>
+                    <option value="C">{t('wizard:gradeC')}</option>
+                    <option value="unsure">{t('wizard:gradeUnsure')}</option>
                   </select>
                 </label>
                 <label className="block space-y-2 text-lg font-semibold">
-                  <span>{t('wizard.memberCount')}</span>
+                  <span>{t('wizard:memberCount')}</span>
                   <input
                     className="min-h-touch w-full rounded-xl border-2 border-earth-300 px-4"
                     min="0"
@@ -583,14 +586,14 @@ export function BatchWizardPage() {
                 </label>
               </div>
               <section className="space-y-3 rounded-xl bg-earth-100 p-4">
-                <h2 className="text-xl font-bold">{t('wizard.codeTitle')}</h2>
+                <h2 className="text-xl font-bold">{t('wizard:codeTitle')}</h2>
                 {batch.code ? (
                   <>
                     <p className="break-all text-center text-4xl font-extrabold tracking-wider sm:text-5xl">
                       {batch.code}
                     </p>
                     <p className="text-center text-lg">
-                      {t('wizard.writeCode')}
+                      {t('wizard:writeCode')}
                     </p>
                   </>
                 ) : (
@@ -600,15 +603,15 @@ export function BatchWizardPage() {
                       onClick={() => void chooseGeneratedCode()}
                       variant="secondary"
                     >
-                      {t('wizard.generateCode')}
+                      {t('wizard:generateCode')}
                     </Button>
                     <label className="block space-y-2 text-lg font-semibold">
-                      <span>{t('wizard.enterStickerCode')}</span>
+                      <span>{t('wizard:enterStickerCode')}</span>
                       <input
                         autoCapitalize="characters"
                         className="min-h-touch w-full rounded-xl border-2 border-earth-300 px-4 uppercase"
                         onChange={(event) =>
-                          setStickerInput(event.currentTarget.value)
+                          setStickerInput(event.currentTarget.value.normalize('NFC'))
                         }
                         value={stickerInput}
                       />
@@ -618,7 +621,7 @@ export function BatchWizardPage() {
                       onClick={() => void chooseStickerCode()}
                       variant="secondary"
                     >
-                      {t('wizard.useStickerCode')}
+                      {t('wizard:useStickerCode')}
                     </Button>
                   </div>
                 )}
@@ -644,7 +647,7 @@ export function BatchWizardPage() {
 
         {locationUnavailable && (
           <p className="rounded-lg bg-amber-50 p-3 text-amber-950">
-            {t('wizard.locationUnavailable')}
+            {t('wizard:locationUnavailable')}
           </p>
         )}
         {error && (
@@ -659,7 +662,7 @@ export function BatchWizardPage() {
         <div className="grid gap-3 sm:grid-cols-2">
           {currentIndex > 0 && (
             <Button className="w-full" onClick={goBack} variant="secondary">
-              {t('wizard.back')}
+              {t('wizard:back')}
             </Button>
           )}
           <Button
@@ -674,11 +677,11 @@ export function BatchWizardPage() {
         {!isPacking && (
           <details className="rounded-xl border border-earth-200 p-4">
             <summary className="min-h-touch cursor-pointer py-3 text-lg font-semibold">
-              {t('wizard.skip')}
+              {t('wizard:skip')}
             </summary>
             <div className="mt-3 space-y-3">
               <label className="block space-y-2 text-lg font-semibold">
-                <span>{t('wizard.skipReason')}</span>
+                <span>{t('wizard:skipReason')}</span>
                 <select
                   className="min-h-touch w-full rounded-xl border-2 border-earth-300 bg-white px-4"
                   onChange={(event) =>
@@ -690,7 +693,7 @@ export function BatchWizardPage() {
                   }
                   value={skipReason}
                 >
-                  <option value="">{t('wizard.skipChoose')}</option>
+                  <option value="">{t('wizard:skipChoose')}</option>
                   {skipReasons.map(([reason, key]) => (
                     <option key={reason} value={reason}>
                       {t(key)}
@@ -704,7 +707,7 @@ export function BatchWizardPage() {
                 onClick={() => void skipStage()}
                 variant="secondary"
               >
-                {t('wizard.skip')}
+                {t('wizard:skip')}
               </Button>
             </div>
           </details>

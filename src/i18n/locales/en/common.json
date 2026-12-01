@@ -1,0 +1,80 @@
+{
+  "app": {
+    "name": "Shea Batch Passport",
+    "tagline": "A story of care, from shea nut to shea butter."
+  },
+  "language": {
+    "select": "Choose language",
+    "draft": "draft",
+    "reviewed": "reviewed",
+    "savedOffline": "Language saved for offline use.",
+    "uncachedOffline": "This language is not saved on this device yet. Connect to the internet and try again.",
+    "saveError": "Could not save this language choice. Please try again."
+  },
+  "home": {
+    "welcome": "Welcome",
+    "title": "Every batch has a story.",
+    "description": "Keep your batch journey close, even when the internet is far away.",
+    "processor": "I am a processor",
+    "processorHint": "Record and care for a batch",
+    "buyer": "I am a buyer",
+    "buyerHint": "Explore batch passports"
+  },
+  "processor": {
+    "title": "Processor space",
+    "description": "Your batch tools will live here.",
+    "offlineHelp": "Your work stays on this device when the internet is away.",
+    "newBatch": "New batch",
+    "myBatches": "My batches",
+    "noBatches": "No batches yet. Start your first batch.",
+    "noCode": "No code yet",
+    "inProgress": "In progress",
+    "packed": "Packed",
+    "batchError": "Could not save this batch. Check available device storage and try again."
+  },
+  "regions": {
+    "choose": "Choose a region",
+    "northern": "Northern",
+    "upperEast": "Upper East",
+    "upperWest": "Upper West",
+    "savannah": "Savannah",
+    "northEast": "North East"
+  },
+  "market": {
+    "title": "Buyer space",
+    "description": "Batch discovery will be available here in a later phase."
+  },
+  "passport": {
+    "title": "Batch passport",
+    "description": "A batch journey will appear here when a passport is ready.",
+    "code": "Batch Code: {{code}}",
+    "unknownCode": "not provided"
+  },
+  "status": {
+    "online": "Online",
+    "offline": "Offline",
+    "pending": "Waiting to sync",
+    "syncing": "Syncing",
+    "synced": "Synced",
+    "failed": "Sync needs attention"
+  },
+  "trust": {
+    "selfDeclared": "Self-declared",
+    "evidenceBacked": "Evidence-backed",
+    "verified": "Verified"
+  },
+  "navigation": {
+    "home": "Home"
+  },
+  "devI18n": {
+    "title": "Translation coverage",
+    "coverage": "Coverage",
+    "language": "Language",
+    "status": "Review status",
+    "key": "Key",
+    "namespace": "Namespace",
+    "english": "English",
+    "selected": "Selected language",
+    "specialCharacters": "Special characters"
+  }
+}

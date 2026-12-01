@@ -20,17 +20,17 @@ function formatField(
     return '';
   }
   if (key === 'unit' && found === 'bags') {
-    return t('wizard.bags');
+    return t('wizard:bags');
   }
   if (key === 'unit' && found === 'kg') {
-    return t('wizard.kilograms');
+    return t('wizard:kilograms');
   }
   if (key === 'containerType') {
-    return t(`wizard.${found}`);
+    return t(`wizard:${found}`);
   }
   if (key === 'grade') {
     return t(
-      `wizard.grade${String(found).replace(/^./, (letter) => letter.toUpperCase())}`,
+      `wizard:grade${String(found).replace(/^./, (letter) => letter.toUpperCase())}`,
     );
   }
   return String(found);
@@ -41,29 +41,29 @@ const fieldDefinitions: Array<{
   stage: StageName | 'batch';
   key: string;
 }> = [
-  { label: 'batchDetail.sourceArea', stage: 'source', key: 'area' },
-  { label: 'batchDetail.quantity', stage: 'source', key: 'quantity' },
+  { label: 'batch:sourceArea', stage: 'source', key: 'area' },
+  { label: 'batch:quantity', stage: 'source', key: 'quantity' },
   {
-    label: 'batchDetail.collectionDate',
+    label: 'batch:collectionDate',
     stage: 'source',
     key: 'collectionDate',
   },
-  { label: 'batchDetail.dryingStart', stage: 'drying', key: 'dryingStart' },
-  { label: 'batchDetail.dryingEnd', stage: 'drying', key: 'dryingEnd' },
+  { label: 'batch:dryingStart', stage: 'drying', key: 'dryingStart' },
+  { label: 'batch:dryingEnd', stage: 'drying', key: 'dryingEnd' },
   {
-    label: 'batchDetail.roastingDuration',
+    label: 'batch:roastingDuration',
     stage: 'roasting',
     key: 'roastingDuration',
   },
-  { label: 'batchDetail.netWeight', stage: 'batch', key: 'netWeightKg' },
+  { label: 'batch:netWeight', stage: 'batch', key: 'netWeightKg' },
   {
-    label: 'batchDetail.containerCount',
+    label: 'batch:containerCount',
     stage: 'batch',
     key: 'containerCount',
   },
-  { label: 'batchDetail.containerType', stage: 'batch', key: 'containerType' },
-  { label: 'batchDetail.grade', stage: 'batch', key: 'grade' },
-  { label: 'batchDetail.memberCount', stage: 'batch', key: 'memberCount' },
+  { label: 'batch:containerType', stage: 'batch', key: 'containerType' },
+  { label: 'batch:grade', stage: 'batch', key: 'grade' },
+  { label: 'batch:memberCount', stage: 'batch', key: 'memberCount' },
 ];
 
 export function BatchDetailPage() {
@@ -139,7 +139,7 @@ export function BatchDetailPage() {
   }
 
   if (!loaded || !batch) {
-    return <p aria-live="polite">{t('batchDetail.title')}</p>;
+    return <p aria-live="polite">{t('batch:title')}</p>;
   }
 
   const stages: StageName[] = [
@@ -156,7 +156,7 @@ export function BatchDetailPage() {
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h1 className="text-3xl font-extrabold">
-              {t('batchDetail.title')}
+              {t('batch:title')}
             </h1>
             <p className="mt-2 break-all text-4xl font-extrabold tracking-wider">
               {batch.code}
@@ -168,7 +168,7 @@ export function BatchDetailPage() {
       </Card>
 
       <Card className="space-y-4">
-        <h2 className="text-2xl font-bold">{t('batchDetail.facts')}</h2>
+        <h2 className="text-2xl font-bold">{t('batch:facts')}</h2>
         <dl className="grid gap-3 sm:grid-cols-2">
           {fieldDefinitions.map(({ label, stage, key }) => {
             const record = stage === 'batch' ? undefined : recordFor(stage);
@@ -177,8 +177,8 @@ export function BatchDetailPage() {
                 ? key === 'containerType' || key === 'grade'
                   ? t(
                       key === 'containerType'
-                        ? `wizard.${batch[key]}`
-                        : `wizard.grade${batch.grade === 'unsure' ? 'Unsure' : batch.grade}`,
+                        ? `wizard:${batch[key]}`
+                        : `wizard:grade${batch.grade === 'unsure' ? 'Unsure' : batch.grade}`,
                     )
                   : String(batch[key as keyof Batch])
                 : formatField(record, key, t);
@@ -196,7 +196,7 @@ export function BatchDetailPage() {
       </Card>
 
       <section className="space-y-3">
-        <h2 className="text-2xl font-bold">{t('batchDetail.timeline')}</h2>
+        <h2 className="text-2xl font-bold">{t('batch:timeline')}</h2>
         {stages.map((stage, index) => {
           const record = recordFor(stage);
           const stageMedia = media.filter(
@@ -214,7 +214,7 @@ export function BatchDetailPage() {
                   {index + 1}
                 </span>
                 <div>
-                  <h3 className="text-xl font-bold">{t(`wizard.${stage}`)}</h3>
+                  <h3 className="text-xl font-bold">{t(`wizard:${stage}`)}</h3>
                   {record && (
                     <p className="text-sm text-earth-700">
                       {new Intl.DateTimeFormat(undefined, {
@@ -227,12 +227,12 @@ export function BatchDetailPage() {
               </div>
               {skipped ? (
                 <div className="rounded-lg bg-amber-50 p-3 text-amber-950">
-                  <p>{t('batchDetail.skipped')}</p>
+                  <p>{t('batch:skipped')}</p>
                   {record?.skipReason && (
                     <p className="mt-1">
-                      {t('batchDetail.skipReason')}:{' '}
+                      {t('batch:skipReason')}:{' '}
                       {t(
-                        `wizard.skip${record.skipReason.replace(/(^|_)([a-z])/g, (_, _separator: string, letter: string) => letter.toUpperCase())}`,
+                        `wizard:skip${record.skipReason.replace(/(^|_)([a-z])/g, (_, _separator: string, letter: string) => letter.toUpperCase())}`,
                       )}
                     </p>
                   )}
@@ -242,14 +242,14 @@ export function BatchDetailPage() {
                   {stageMedia.map((item) =>
                     item.mediaType === 'photo' ? (
                       <img
-                        alt={t(`wizard.${stage}`)}
+                        alt={t(`wizard:${stage}`)}
                         className="aspect-square w-full rounded-lg object-cover"
                         key={item.id}
                         src={previewUrls[item.id]}
                       />
                     ) : (
                       <video
-                        aria-label={t(`wizard.${stage}`)}
+                        aria-label={t(`wizard:${stage}`)}
                         className="max-h-64 w-full rounded-lg"
                         controls
                         key={item.id}
@@ -259,7 +259,7 @@ export function BatchDetailPage() {
                   )}
                 </div>
               ) : (
-                <p className="text-earth-700">{t('batchDetail.noEvidence')}</p>
+                <p className="text-earth-700">{t('batch:noEvidence')}</p>
               )}
             </Card>
           );
@@ -269,7 +269,7 @@ export function BatchDetailPage() {
       {import.meta.env.DEV && (
         <Card className="space-y-3">
           <Button className="w-full" onClick={() => void checkIntegrity()}>
-            {t('batchDetail.integrityCheck')}
+            {t('batch:integrityCheck')}
           </Button>
           {integrity && (
             <p
@@ -280,11 +280,7 @@ export function BatchDetailPage() {
                   : 'rounded-lg bg-red-50 p-3 text-red-950'
               }
             >
-              {t(
-                integrity === 'passed'
-                  ? 'batchDetail.integrityPassed'
-                  : 'batchDetail.integrityFailed',
-              )}
+              {t(integrity === 'passed' ? 'batch:integrityPassed' : 'batch:integrityFailed')}
             </p>
           )}
         </Card>
@@ -295,7 +291,7 @@ export function BatchDetailPage() {
         onClick={() => navigate('/app')}
         variant="secondary"
       >
-        {t('batchDetail.goToBatches')}
+        {t('batch:goToBatches')}
       </Button>
     </div>
   );

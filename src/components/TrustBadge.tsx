@@ -6,9 +6,9 @@ interface TrustBadgeProps {
 }
 
 const trustLabels: Record<TrustLevel, string> = {
-  self_declared: 'trust.selfDeclared',
-  evidence_backed: 'trust.evidenceBacked',
-  verified: 'trust.verified',
+  self_declared: 'common:trust.selfDeclared',
+  evidence_backed: 'common:trust.evidenceBacked',
+  verified: 'common:trust.verified',
 };
 
 const trustColors: Record<TrustLevel, string> = {

@@ -1,0 +1,5 @@
+{
+  "enquiryReceived": "A buyer wants {{quantity}} kg of grade {{grade}} shea butter. Reply 1 for yes, 2 for no, or 3 for a call.",
+  "enquiryAccepted": "Your enquiry was accepted. The processor will follow up with you.",
+  "enquiryDeclined": "Your enquiry was declined. Thank you for your interest."
+}

@@ -3,15 +3,29 @@ import ReactDOM from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import { registerSW } from 'virtual:pwa-register';
 import { App } from './App';
-import './i18n/config';
+import '@fontsource/noto-sans/latin-ext-400.css';
+import '@fontsource/noto-sans/latin-ext-700.css';
+import '@fontsource/noto-sans/latin-400.css';
+import '@fontsource/noto-sans/latin-700.css';
 import './styles.css';
+import { restoreSavedLanguage } from './i18n/config';
 
-registerSW({ immediate: true });
+async function startApp() {
+  await restoreSavedLanguage();
+  registerSW({ immediate: true });
+  const root = document.getElementById('root');
+  if (!root) {
+    throw new Error('Missing application root element.');
+  }
+  ReactDOM.createRoot(root).render(
+    <React.StrictMode>
+      <BrowserRouter>
+        <App />
+      </BrowserRouter>
+    </React.StrictMode>,
+  );
+}
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
-  <React.StrictMode>
-    <BrowserRouter>
-      <App />
-    </BrowserRouter>
-  </React.StrictMode>,
-);
+void startApp().catch((error: unknown) => {
+  console.error('Application startup failed.', error);
+});

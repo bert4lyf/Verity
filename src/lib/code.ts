@@ -53,7 +53,8 @@ export function computeCheck(prefix: string, number: string | number): string {
 }
 
 export function normalizeCode(input: string): string {
-  const [prefix, ...parts] = input
+  const normalizedInput = input.normalize('NFC');
+  const [prefix, ...parts] = normalizedInput
     .trim()
     .replace(/\s+/g, '')
     .toUpperCase()
@@ -61,7 +62,7 @@ export function normalizeCode(input: string): string {
   if (parts.length === 2) {
     return `${prefix}-${parts[0]!.replace(/O/g, '0').replace(/[IL]/g, '1')}-${parts[1]!.replace(/O/g, '0').replace(/[IL]/g, '1')}`;
   }
-  return input
+  return normalizedInput
     .trim()
     .replace(/\s+/g, '')
     .toUpperCase()
