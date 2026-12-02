@@ -61,7 +61,7 @@
   "validation": "Please complete the required fields and add a photo.",
   "stageError": "Could not save this stage. Check device storage and try again.",
   "locationUnavailable": "Location was unavailable. Your batch was saved without it.",
-  "codeTitle": "Sack label code",
+  "codeTitle": "Give this batch a code",
   "generateCode": "Generate a code for me",
   "enterStickerCode": "Enter code from my sticker book",
   "stickerCode": "Sticker code",

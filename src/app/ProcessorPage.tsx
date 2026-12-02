@@ -289,19 +289,9 @@ export function ProcessorPage() {
                 type="button"
               >
                 <span className="min-w-0 flex-1 space-y-1">
-                  <span className="block break-all font-mono text-sm font-semibold">
-                    {t('common:processor.batchId')}: {batch.id}
+                  <span className="block break-words text-lg font-semibold">
+                    {batch.code || t('common:processor.noCode')}
                   </span>
-                  {batch.code && (
-                    <span className="block break-all font-mono text-sm font-semibold">
-                      {t('wizard:codeTitle')}: {batch.code}
-                    </span>
-                  )}
-                  {!batch.code && (
-                    <span className="block text-base text-muted">
-                      {t('common:processor.noCode')}
-                    </span>
-                  )}
                   <span className="block text-base text-muted">
                     {t('common:processor.batchRowDescription', {
                       status: t(

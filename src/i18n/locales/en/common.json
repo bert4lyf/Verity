@@ -40,7 +40,6 @@
     "notStarted": "Not started",
     "batchRowDescription": "{{status}}. Stage reached: {{stage}}.",
     "noBatches": "No batches yet. Start your first batch.",
-    "batchId": "Batch ID",
     "noCode": "No code yet",
     "inProgress": "In progress",
     "packed": "Packed",

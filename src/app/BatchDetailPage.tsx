@@ -22,9 +22,7 @@ function formatField(
   key: string,
   t: (key: string) => string,
 ): string {
-  const found =
-    record?.data?.[key] ??
-    (key === 'collectorPhone' ? record?.data?.collectorNumber : undefined);
+  const found = record?.data?.[key];
   if (found === null || found === undefined || found === '') {
     return '';
   }
@@ -174,12 +172,9 @@ export function BatchDetailPage() {
     <div className="space-y-6">
       <PageHeader
         title={
-          <div>
-            <p className="mb-1 text-base font-semibold">{t('wizard:codeTitle')}</p>
-            <span className="break-all font-mono text-[32px] font-bold leading-tight tracking-[0.08em] sm:text-[40px] sm:tracking-[0.12em] [font-variant-numeric:tabular-nums]">
-              {batch.code}
-            </span>
-          </div>
+          <span className="break-all font-mono text-[32px] font-bold leading-tight tracking-[0.08em] sm:text-[40px] sm:tracking-[0.12em] [font-variant-numeric:tabular-nums]">
+            {batch.code}
+          </span>
         }
         description={t('batch:title')}
       />
