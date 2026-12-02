@@ -80,6 +80,7 @@ function invalidStageFields(stage: StageName, data: StageData): string[] {
         !positiveFinite(value(data, 'quantity')) ? 'quantity' : '',
         !value(data, 'collectionDate') ? 'collectionDate' : '',
         !value(data, 'collectorName').trim() ? 'collectorName' : '',
+        !value(data, 'collectorPhone').trim() ? 'collectorPhone' : '',
       ].filter(Boolean);
     case 'drying':
       return value(data, 'dryingStart') ? [] : ['dryingStart'];
@@ -279,6 +280,17 @@ export function BatchWizardPage() {
       await saveStage(batch!, currentStage, data, stageEvidence, () =>
         setLocationUnavailable(true),
       );
+      if (currentStage === 'source' && !batch!.code) {
+        if (!profile) {
+          throw new Error('cooperative_profile_missing');
+        }
+        const code = await reserveGeneratedCode(
+          batch!.id,
+          profile,
+          generateNextCode,
+        );
+        setBatch((current) => (current ? { ...current, code } : current));
+      }
       const updatedRecords = await getBatchStageRecords(batch!.id);
       setRecords(updatedRecords);
       if (isPacking) {
@@ -459,6 +471,25 @@ export function BatchWizardPage() {
                   }
                   required
                   value={value(data, 'collectorName')}
+                />
+              </FormField>
+              <FormField
+                error={
+                  invalidFields.includes('collectorPhone')
+                    ? t('wizard:fieldRequired')
+                    : undefined
+                }
+                label={t('wizard:collectorPhone')}
+              >
+                <TextField
+                  autoComplete="tel"
+                  inputMode="tel"
+                  onChange={(event) =>
+                    update('collectorPhone', event.currentTarget.value)
+                  }
+                  required
+                  type="tel"
+                  value={value(data, 'collectorPhone')}
                 />
               </FormField>
             </div>

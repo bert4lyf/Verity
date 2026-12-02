@@ -11,6 +11,7 @@
   "quantity": "Collected quantity",
   "collectionDate": "Collection date",
   "collectorName": "Collector name",
+  "collectorPhone": "Collector phone number",
   "dryingStart": "Drying started",
   "dryingEnd": "Drying ended",
   "roastingDuration": "Roasting time",

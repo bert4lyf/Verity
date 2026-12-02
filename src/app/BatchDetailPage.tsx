@@ -60,6 +60,11 @@ const fieldDefinitions: Array<{
     stage: 'source',
     key: 'collectorName',
   },
+  {
+    label: 'batch:collectorPhone',
+    stage: 'source',
+    key: 'collectorPhone',
+  },
   { label: 'batch:dryingStart', stage: 'drying', key: 'dryingStart' },
   { label: 'batch:dryingEnd', stage: 'drying', key: 'dryingEnd' },
   {
