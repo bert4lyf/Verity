@@ -13,6 +13,7 @@ import { StatusLabel } from '../components/StatusLabel';
 import { TrustLabel } from '../components/TrustLabel';
 import { db } from '../lib/db';
 import { getBatchStageRecords } from '../lib/batches';
+import { useLiveBatchSyncStatuses } from '../lib/sync/useLiveBatchSyncStatuses';
 import { verifyEvidence } from '../lib/evidence';
 import type { Batch, MediaBlob, StageName, StageRecord } from '../types';
 
@@ -82,6 +83,7 @@ export function BatchDetailPage() {
   const [previewUrls, setPreviewUrls] = useState<Record<string, string>>({});
   const [loaded, setLoaded] = useState(false);
   const [integrity, setIntegrity] = useState<'passed' | 'failed' | null>(null);
+  const syncStatuses = useLiveBatchSyncStatuses(id ? [id] : []);
 
   useEffect(() => {
     let active = true;
@@ -171,7 +173,7 @@ export function BatchDetailPage() {
         <p className="max-w-reading text-base text-muted">
           {t('common:passport.trustExplanation')}
         </p>
-        <StatusLabel status={batch.syncStatus} />
+        <StatusLabel status={syncStatuses[batch.id] ?? batch.syncStatus} />
       </section>
 
       <section className="space-y-2">
