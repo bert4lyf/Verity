@@ -10,6 +10,7 @@
   "sourceArea": "Area or village",
   "quantity": "Collected quantity",
   "collectionDate": "Collection date",
+  "collectorName": "Collector name",
   "dryingStart": "Drying started",
   "dryingEnd": "Drying ended",
   "roastingDuration": "Roasting time",

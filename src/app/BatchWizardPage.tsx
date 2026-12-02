@@ -79,6 +79,7 @@ function invalidStageFields(stage: StageName, data: StageData): string[] {
         !value(data, 'area').trim() ? 'area' : '',
         !positiveFinite(value(data, 'quantity')) ? 'quantity' : '',
         !value(data, 'collectionDate') ? 'collectionDate' : '',
+        !value(data, 'collectorName').trim() ? 'collectorName' : '',
       ].filter(Boolean);
     case 'drying':
       return value(data, 'dryingStart') ? [] : ['dryingStart'];
@@ -442,6 +443,25 @@ export function BatchWizardPage() {
                 value={value(data, 'collectionDate')}
               />
             </FormField>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <FormField
+                error={
+                  invalidFields.includes('collectorName')
+                    ? t('wizard:fieldRequired')
+                    : undefined
+                }
+                label={t('wizard:collectorName')}
+              >
+                <TextField
+                  autoComplete="name"
+                  onChange={(event) =>
+                    update('collectorName', event.currentTarget.value)
+                  }
+                  required
+                  value={value(data, 'collectorName')}
+                />
+              </FormField>
+            </div>
           </>
         )}
 

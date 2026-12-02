@@ -1,4 +1,5 @@
 import { computeCheck } from '../lib/code';
+import { db } from '../lib/db';
 import { createSupabaseClient } from '../lib/supabase';
 import type { Grade, StageName, TrustLevel } from '../types';
 import { getDemoEvidence } from './demoEvidence';
@@ -55,11 +56,43 @@ function demoBatches(): PublicBatch[] {
 const fields =
   'code, region, grade, weight_kg, trust_level, stage_records, document_types';
 
+async function localPackedBatches(): Promise<PublicBatch[]> {
+  const batches = await db.batches
+    .where('status')
+    .equals('packed')
+    .toArray();
+  if (!batches.length) return [];
+
+  const packed: PublicBatch[] = [];
+  for (const batch of batches) {
+    const records = await db.stageRecords
+      .where('batchId')
+      .equals(batch.id)
+      .toArray();
+    packed.push({
+      code: batch.code,
+      region: batch.region,
+      grade: batch.grade,
+      weight_kg: batch.netWeightKg,
+      trust_level: batch.trustLevel,
+      stage_records: records.map((record) => ({
+        stage: record.stage,
+        media_type: record.mediaType,
+        captured_at: record.capturedAt,
+      })),
+      document_types: [],
+    });
+  }
+  return packed;
+}
+
 export async function loadBatches(): Promise<PublicBatch[]> {
-  if (demoMode) return demoBatches();
+  if (demoMode) {
+    return [...(await localPackedBatches()), ...demoBatches()];
+  }
 
   const client = createSupabaseClient();
-  const batches: PublicBatch[] = [];
+  const batches: PublicBatch[] = await localPackedBatches();
   const size = 100;
   for (let offset = 0; ; offset += size) {
     const { data, error } = await client
@@ -69,14 +102,29 @@ export async function loadBatches(): Promise<PublicBatch[]> {
       .range(offset, offset + size - 1)
       .returns<PublicBatch[]>();
     if (error) throw error;
-    batches.push(...data);
+    for (const batch of data) {
+      if (!batches.some((existing) => existing.code === batch.code)) {
+        batches.push(batch);
+      }
+    }
     if (data.length < size) return batches;
   }
 }
 
 export async function loadPassport(code: string): Promise<PublicBatch | null> {
-  if (demoMode)
-    return demoBatches().find((batch) => batch.code === code) ?? null;
+  if (demoMode) {
+    const [local, samples] = await Promise.all([
+      localPackedBatches(),
+      Promise.resolve(demoBatches()),
+    ]);
+    return (
+      [...local, ...samples].find((batch) => batch.code === code) ?? null
+    );
+  }
+
+  const local = await localPackedBatches();
+  const localMatch = local.find((batch) => batch.code === code);
+  if (localMatch) return localMatch;
 
   const { data, error } = await createSupabaseClient()
     .from('public_batches')

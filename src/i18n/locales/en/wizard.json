@@ -25,6 +25,7 @@
   "kilograms": "Kilograms",
   "collectionDate": "Collection date",
   "collectionDateHint": "Choose the date the shea nuts were collected.",
+  "collectorName": "Collector name",
   "dryingStart": "Drying start date",
   "dryingStartHint": "Choose the date drying began.",
   "dryingEnd": "Drying end date (optional)",

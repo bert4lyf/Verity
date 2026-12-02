@@ -55,6 +55,11 @@ const fieldDefinitions: Array<{
     stage: 'source',
     key: 'collectionDate',
   },
+  {
+    label: 'batch:collectorName',
+    stage: 'source',
+    key: 'collectorName',
+  },
   { label: 'batch:dryingStart', stage: 'drying', key: 'dryingStart' },
   { label: 'batch:dryingEnd', stage: 'drying', key: 'dryingEnd' },
   {
