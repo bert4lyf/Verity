@@ -13,6 +13,7 @@ import { suggestPrefix } from '../lib/code';
 import { isLocaleCode } from '../i18n/locales';
 import { normalizeUserText } from '../lib/evidence';
 import { getBatchStageRecords, STAGE_ORDER } from '../lib/batches';
+import { useLiveBatchSyncStatuses } from '../lib/sync/useLiveBatchSyncStatuses';
 import type { Batch, CooperativeProfile } from '../types';
 
 const regions = [
@@ -145,6 +146,9 @@ export function ProcessorPage() {
   const [stageByBatch, setStageByBatch] = useState<Record<string, string>>({});
   const [showBatches, setShowBatches] = useState(false);
   const [error, setError] = useState('');
+  const syncStatuses = useLiveBatchSyncStatuses(
+    batches.map((batch) => batch.id),
+  );
 
   useEffect(() => {
     let active = true;
@@ -304,7 +308,9 @@ export function ProcessorPage() {
                     {formatDate(batch.createdAt)}
                   </span>
                 </span>
-                <StatusLabel status={batch.syncStatus} />
+                <StatusLabel
+                  status={syncStatuses[batch.id] ?? batch.syncStatus}
+                />
               </button>
             ))
           )}

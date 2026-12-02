@@ -28,6 +28,14 @@ describe('Batch Code', () => {
     });
   });
 
+  it('accepts the GNX code whose computed check characters are XX', () => {
+    expect(computeCheck('GNX', '0001')).toBe('XX');
+    expect(validateCode('GNX-0001-XX')).toEqual({
+      valid: true,
+      reason: null,
+    });
+  });
+
   it('rejects a one-character substitution and adjacent transposition', () => {
     expect(validateCode('TAM-0418-K9').valid).toBe(false);
     expect(validateCode('TAN-0417-K9').valid).toBe(false);

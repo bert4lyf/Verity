@@ -11,9 +11,13 @@ import '@fontsource/noto-sans/latin-400.css';
 import '@fontsource/noto-sans/latin-700.css';
 import './styles.css';
 import { restoreSavedLanguage } from './i18n/config';
+import { startConnectivityMonitor } from './lib/sync/connectivity';
+import { startSyncRunner } from './lib/sync/runner';
 
 async function startApp() {
   await restoreSavedLanguage();
+  startConnectivityMonitor();
+  await startSyncRunner();
   registerSW({ immediate: true });
   const root = document.getElementById('root');
   if (!root) {

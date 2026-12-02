@@ -32,6 +32,8 @@ pnpm i18n:check
 
 The production build includes an installable PWA manifest and precaches the app shell and static assets for offline startup after the first successful load. Processor profiles, batches, evidence photos, and Batch Codes are stored on-device in Dexie. No sync or Supabase requests are made by processor capture.
 
+Sync is currently a local prototype simulation. `VITE_SYNC_MODE=simulated` waits for `VITE_SIMULATED_SYNC_DELAY_MS` milliseconds (default `1500`) and changes only the local batch sync status; it makes no upload or backend request. `VITE_SYNC_MODE=supabase` selects a placeholder provider that intentionally throws `not implemented yet`. Replace that provider implementation when a backend sync contract is available.
+
 ## Translation workflow
 
 The English source strings live under `src/i18n/locales/en/`, split into `common`, `setup`, `wizard`, `batch`, `errors`, and `sms` namespaces. Local-language JSON files intentionally start empty. Missing local-language text falls back to English; do not add unreviewed translations.
@@ -50,11 +52,13 @@ Audio plumbing reads `src/i18n/audio-manifest.json` and looks for `public/audio/
 
 ## Environment variables
 
-| Variable                    | Purpose                                                       |
-| --------------------------- | ------------------------------------------------------------- |
-| `VITE_SUPABASE_URL`         | Supabase project URL                                          |
-| `VITE_SUPABASE_ANON_KEY`    | Supabase publishable/anonymous client key                     |
-| `VITE_SHOW_DRAFT_LANGUAGES` | Show draft local languages in the picker; defaults to `false` |
+| Variable                       | Purpose                                                        |
+| ------------------------------ | -------------------------------------------------------------- |
+| `VITE_SUPABASE_URL`            | Supabase project URL                                           |
+| `VITE_SUPABASE_ANON_KEY`       | Supabase publishable/anonymous client key                      |
+| `VITE_SHOW_DRAFT_LANGUAGES`    | Show draft local languages in the picker; defaults to `false`  |
+| `VITE_SYNC_MODE`               | `simulated` (default) or `supabase` placeholder                |
+| `VITE_SIMULATED_SYNC_DELAY_MS` | Simulated local sync delay in milliseconds; defaults to `1500` |
 
 Never put a Supabase service-role key or other secret in a `VITE_` variable.
 

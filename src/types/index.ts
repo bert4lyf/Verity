@@ -69,6 +69,8 @@ export interface Batch {
   trustLevel: TrustLevel;
   createdAt: string;
   syncStatus: SyncStatus;
+  syncStartedAt?: string;
+  syncedAt?: string;
 }
 
 export interface StageRecord {
