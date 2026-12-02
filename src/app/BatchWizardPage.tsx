@@ -52,7 +52,8 @@ function isSkipReason(value: string): value is SkipReason {
 }
 
 function value(data: StageData, key: string): string {
-  const found = data[key];
+  const found =
+    data[key] ?? (key === 'collectorPhone' ? data.collectorNumber : undefined);
   return found === null || found === undefined ? '' : String(found);
 }
 
@@ -182,7 +183,20 @@ export function BatchWizardPage() {
           navigate(`/app/batch/${loadedBatch.id}/view`, { replace: true });
           return;
         }
-        setBatch(loadedBatch);
+        const sourceRecord = stageRecord(loadedRecords, 'source');
+        let batchForScreen = loadedBatch;
+        if (sourceRecord && !sourceRecord.skipped && !loadedBatch.code) {
+          const code = await reserveGeneratedCode(
+            loadedBatch.id,
+            loadedProfile,
+            generateNextCode,
+          );
+          batchForScreen = { ...loadedBatch, code };
+        }
+        if (!active) {
+          return;
+        }
+        setBatch(batchForScreen);
         setProfile(loadedProfile);
         setRecords(loadedRecords);
         setCurrentIndex(
@@ -376,6 +390,13 @@ export function BatchWizardPage() {
         title={t(`wizard:${currentStage}`)}
         description={t(`wizard:${currentStage}Instruction`)}
       />
+      {batch.code && currentStage !== 'packing' && (
+        <Notice kind="info">
+          <p className="font-semibold">{t('wizard:codeTitle')}</p>
+          <p className="break-all font-mono text-xl font-bold">{batch.code}</p>
+          <p>{t('wizard:writeCode')}</p>
+        </Notice>
+      )}
       <p className="text-base text-muted">
         {t('wizard:step', {
           current: currentIndex + 1,
